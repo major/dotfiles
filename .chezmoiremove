@@ -1,3 +1,4 @@
 .config/opencode/agents/tester.md
+.config/opencode/agents/verifier.md
 .config/opencode/commands/resolve-mr-threads.md
 .config/opencode/commands/triage-lwlp-ltwl.md
