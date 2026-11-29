@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Tree-level config for personal projects: applies to every session under
+  // ~/git/major.
+  "model": "openai/gpt-6.2-astra#medium",
+  "agents": {
+    "build":       { "model": "openai/gpt-6.2-astra#medium" },
+    "implementer": { "model": "openai/gpt-6.2-sol#low" },
+    "explorer":    { "model": "openai/gpt-6.2-sol#low" },
+    "librarian":   { "model": "openai/gpt-6.2-sol#low" },
+    "oracle":      { "model": "openai/gpt-6.2-astra#high" }
+  }
+}
