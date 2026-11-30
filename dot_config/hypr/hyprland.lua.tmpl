@@ -32,7 +32,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("uwsm app -- nm-applet")
     hl.exec_cmd("uwsm app -- waybar")
     hl.exec_cmd("uwsm app -- hyprpaper")
-    hl.exec_cmd("uwsm app -- waypaper --restore")
     hl.exec_cmd("uwsm app -s b -- /usr/libexec/polkit-gnome-authentication-agent-1")
 {{- if eq .chezmoi.hostname "amdbox" }}
     hl.exec_cmd("uwsm app -s b -t service -u hyprland-input-watch.service -p TimeoutStopSec=60s -- {{ .chezmoi.homeDir }}/bin/hyprland-input-watch")
@@ -254,7 +253,6 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw")) -- 🔔 togg
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(picker))
 hl.bind("Print", hl.dsp.exec_cmd(screenshot .. ' && notify-send "Area Screenshot Taken" -t 2000'))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd(windowScreenshot .. ' && notify-send "Window Screenshot Taken" -t 2000'))
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("waypaper --random"))
 
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
