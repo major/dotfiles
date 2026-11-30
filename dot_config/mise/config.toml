@@ -26,6 +26,7 @@ github-cli = "2.106.0"
 glab = "1.133.0"
 
 # Infrastructure and releases
+aws-cli = "2.42.5"
 terraform = "1.17.2"
 goreleaser = "2.20.3"
 golangci-lint = "2.15.0"

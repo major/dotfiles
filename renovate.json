@@ -30,6 +30,13 @@
       "platformAutomerge": false
     },
     {
+      "description": "Resolve AWS CLI versions from GitHub tags",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["aws-cli"],
+      "overrideDatasource": "github-tags",
+      "overridePackageName": "aws/aws-cli"
+    },
+    {
       "description": "Resolve Hugo Extended releases from the Hugo repository",
       "matchManagers": ["mise"],
       "matchDepNames": ["hugo-extended"],
