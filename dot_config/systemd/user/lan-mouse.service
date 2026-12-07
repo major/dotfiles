@@ -1,0 +1,11 @@
+[Unit]
+Description=Lan Mouse
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/share/mise/shims/lan-mouse daemon
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=graphical-session.target
