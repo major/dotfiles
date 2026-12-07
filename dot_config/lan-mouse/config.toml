@@ -1,0 +1,15 @@
+# UDP port for Lan Mouse connections.
+port = 4242
+
+# Hold these keys together to return control to this computer.
+release_bind = ["KeyA", "KeyS", "KeyD", "KeyF"]
+
+# To authorize an incoming peer, add its verified certificate fingerprint and a label.
+# [authorized_fingerprints]
+# "<peer certificate fingerprint>" = "example-peer"
+
+# To configure an outgoing peer, set its hostname and which screen edge reaches it.
+# [[clients]]
+# hostname = "peer.example"
+# position = "right"
+# activate_on_startup = false
