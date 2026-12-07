@@ -8,7 +8,7 @@
     "mode": "dark"
   },
   "plugins": [
-    "oc-claude-usage",
+    "-oc-claude-usage",
     "-oc-vertex-usage",
     "-oc-cache-usage"
   ],
@@ -21,7 +21,7 @@
   "session": {
     "sidebar": "auto",
     "scrollbar": false,
-    "thinking": "hide",
+    "thinking": "show",
     "image_preview": false,
     "markdown": "rendered",
     "new_location": "launch",
