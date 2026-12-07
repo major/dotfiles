@@ -1,3 +1,20 @@
+{{ if eq .chezmoi.hostname "amdbox" -}}
+port = 4242
+release_bind = [
+    "KeyA",
+    "KeyS",
+    "KeyD",
+    "KeyF",
+]
+
+[[clients]]
+ips = []
+position = "left"
+activate_on_startup = true
+
+[authorized_fingerprints]
+"60:04:3a:22:a5:35:b9:4d:70:7a:8b:9f:e9:7c:a2:dc:7f:4f:b4:4b:ad:0f:64:bf:19:16:38:8e:94:38:01:4b" = "laptop"
+{{ else -}}
 # UDP port for Lan Mouse connections.
 port = 4242
 
@@ -13,3 +30,4 @@ release_bind = ["KeyA", "KeyS", "KeyD", "KeyF"]
 # hostname = "peer.example"
 # position = "right"
 # activate_on_startup = false
+{{ end -}}
