@@ -1,0 +1,12 @@
+[Unit]
+Description=Play laptop home audio on the desktop
+ConditionPathExists=%h/.config/home-audio/settings
+
+[Service]
+EnvironmentFile=%h/.config/home-audio/settings
+ExecStart=%h/.local/libexec/home-audio-send
+Restart=always
+RestartSec=15s
+
+[Install]
+WantedBy=default.target

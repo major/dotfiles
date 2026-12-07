@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${HOME_AUDIO_SSH_TARGET:?SSH destination is required}"
+: "${HOME_AUDIO_REMOTE_RUNTIME:?remote user runtime directory is required}"
+: "${XDG_RUNTIME_DIR:?desktop user runtime directory is required}"
+[[ -S $XDG_RUNTIME_DIR/pulse/native ]] || {
+    printf 'home-audio-send: desktop Pulse socket is missing\n' >&2
+    exit 1
+}
+token=$(od -An -N16 -tx1 /dev/urandom | tr -d '[:space:]')
+[[ $token =~ ^[a-f0-9]{32}$ ]] || exit 1
+basename=home-audio.$token.pulse
+# 🧹 Keep recovery on the laptop and let systemd stop all capture processes.
+# shellcheck disable=SC2016
+remote='systemd-run --user --pipe --wait --quiet --collect --service-type=exec
+    --setenv=XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR"
+    -p KillMode=control-group'
+remote=${remote//$'\n'/ }
+# shellcheck disable=SC2016
+remote+=' --unit=home-audio-'"$token"' -p "ExecStopPost=\"$HOME/.local/libexec/home-audio-session\" --recover '"$token"'" -- "$HOME/.local/libexec/home-audio-session" '"$basename"
+
+ssh -F /dev/null -n -T -a -x \
+    -o BatchMode=yes -o ConnectTimeout=5 -o ConnectionAttempts=1 \
+    -o ServerAliveInterval=5 -o ServerAliveCountMax=2 \
+    -o ControlMaster=no -o ControlPath=none -o ControlPersist=no \
+    -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=yes \
+    -o "UserKnownHostsFile=$HOME/.ssh/known_hosts.home-audio" \
+    -o GlobalKnownHostsFile=/dev/null -o UpdateHostKeys=no \
+    -R "$HOME_AUDIO_REMOTE_RUNTIME/$basename:$XDG_RUNTIME_DIR/pulse/native" \
+    -- "$HOME_AUDIO_SSH_TARGET" "$remote" |
+    pacat --playback --raw --format=s16le --rate=48000 --channels=2 \
+        --channel-map=front-left,front-right --latency-msec=120

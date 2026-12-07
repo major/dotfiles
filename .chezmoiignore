@@ -7,6 +7,8 @@ tests
 .config/nvim/lazy-lock.json
 
 # Local credentials, instruction overrides, and project artifacts
+.config/home-audio/settings
+.ssh/known_hosts.home-audio
 .config/opencode/service*.json
 .config/opencode/AGENTS_*.md
 .config/opencode/plans
