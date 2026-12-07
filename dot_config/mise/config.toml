@@ -53,6 +53,11 @@ version = "2.16.0"
 asset_pattern = "ant_{{ version }}_linux_amd64.tar.gz"
 filter_bins = ["ant"]
 
+[tools."github:feschber/lan-mouse"]
+version = "0.11.0"
+asset_pattern = "lan-mouse-linux-x86_64"
+rename_exe = "lan-mouse"
+
 [tools."http:coderabbit"]
 # renovate: datasource=custom.coderabbit-cli depName=coderabbit-cli
 version = "0.9.8"
