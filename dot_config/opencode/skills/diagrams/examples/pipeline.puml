@@ -1,0 +1,7 @@
+@startuml
+rectangle Client
+rectangle API
+rectangle Worker
+Client --> API
+API --> Worker
+@enduml

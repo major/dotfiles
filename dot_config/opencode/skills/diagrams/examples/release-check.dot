@@ -1,0 +1,11 @@
+digraph release_check {
+  tests [label="Tests pass?"];
+  docs [label="Docs ready?"];
+  fix [label="Fix tests"];
+  publish [label="Publish"];
+  update [label="Update docs"];
+  tests -> docs [label="Yes"];
+  tests -> fix [label="No"];
+  docs -> publish [label="Yes"];
+  docs -> update [label="No"];
+}

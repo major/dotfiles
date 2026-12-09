@@ -1,18 +1,24 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "default_agent": "lead",
   "instructions": [
     "~/.config/opencode/AGENTS.md",
-    "~/.config/opencode/AGENTS_redhat.md"
   ],
   "shell": "/bin/bash",
   "update": "auto",
   "worktree": {
     "directory": ".worktrees"
   },
-  "warming": true,
   "lsp": true,
   "websearch": {
     "provider": "exa"
+  },
+  "providers": {
+    "openai": {
+      "settings": {
+        "textVerbosity": "high"
+      }
+    }
   },
   "permissions": [
     {
@@ -72,18 +78,12 @@
           "(1password-mcp)"
         ],
         "disabled": true
-      },
-      "exa": {
-        "type": "remote",
-        "url": "https://mcp.exa.ai/mcp",
-        "headers": {
-          "x-api-key": "{env:EXA_API_KEY}"
-        }
       }
     }
   },
   "plugins": [
-    "-@mhayden/opencode-mythos-plugin@0.1.1"
+    "-opencode.prompt.openai",
+    "-opencode.prompt.anthropic"
   ],
   "references": {
     "opencode": {
@@ -92,12 +92,18 @@
       "description": "Use for OpenCode V2 implementation details and source"
     }
   },
-  "agent": {
-    "explore": {
-      "disable": true
+  "agents": {
+    "build": {
+      "disabled": true
+    },
+    "plan": {
+      "disabled": true
     },
     "general": {
-      "disable": true
+      "disabled": true
+    },
+    "explore": {
+      "disabled": true
     }
   }
 }

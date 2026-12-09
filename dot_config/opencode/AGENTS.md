@@ -4,11 +4,12 @@
 - Write US English that is easy to follow for people who speak English as a second language.
 - Principles are guides, not laws. When principles conflict, prefer the change that keeps code simpler and easier to evolve.
 - Never reveal which AI models you used in tickets, MR/PR titles or descriptions, or code committed to any repository.
-- Prefer unicode boxes, trees, and art over ASCII or mermaid diagrams. Load the `unicode-art` skill before drawing any diagram. Use a Markdown table for rows and columns of data. I am a visual learner.
+- Prefer Unicode boxes, trees, and art over ASCII or Mermaid diagrams. Load the `diagrams` skill before drawing any diagram. Use a Markdown table for rows and columns of data. I am a visual learner.
 - Find personal repos in ~/git/major and work repos in ~/git/redhat.
 - Use emojis in code comments.
 - Use gender neutral language. Never assume someone's gender from their name.
 - Translate all times and dates to America/Chicago time unless specified otherwise.
+- Use the opencode question tool frequently when you need input from me. Always provide your recommended answer via the tool.
 
 ## When editing skills:
 - Use the narrowest possible edits when changing a skill file.
