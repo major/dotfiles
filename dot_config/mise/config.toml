@@ -38,7 +38,6 @@ sops = "3.13.3"
 
 # Terminal tools
 lazygit = "0.67.0"
-herdr = "0.9.5"
 
 # Site generation and photo uploads
 hugo-extended = "0.171.1"
