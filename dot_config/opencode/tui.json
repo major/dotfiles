@@ -1,9 +1,0 @@
-{
-  "attention": {
-    "enabled": true,
-    "notifications": true,
-    "sound": true,
-    "volume": 0.2,
-    "sound_pack": "opencode.default"
-  }
-}

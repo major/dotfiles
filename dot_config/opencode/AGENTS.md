@@ -6,10 +6,15 @@
 - Never reveal which AI models you used in tickets, MR/PR titles or descriptions, or code committed to any repository.
 - Prefer Unicode boxes, trees, and art over ASCII or Mermaid diagrams. Load the `diagrams` skill before drawing any diagram. Use a Markdown table for rows and columns of data. I am a visual learner.
 - Find personal repos in ~/git/major and work repos in ~/git/redhat.
-- Use emojis in code comments.
 - Use gender neutral language. Never assume someone's gender from their name.
 - Translate all times and dates to America/Chicago time unless specified otherwise.
-- Use the opencode question tool frequently when you need input from me. Always provide your recommended answer via the tool.
+- Use the `question-tool` skill when deciding whether or how to ask me for input.
+
+## Emoji usage
+
+- Use emojis by default in chat replies, progress updates, code, code comments, code reviews, and merge request titles and descriptions. Use them to condense information, add emphasis or humor, or draw attention to something important.
+- In code, use emojis in human-facing text such as CLI messages and UI labels. Pair the emoji with clear words (`✅ Backup complete`). Don’t change identifiers or machine-readable output just to add an emoji.
+- In reviews and merge requests, keep required prefixes intact: `issue (blocking): ⚠️ This retry can charge the customer twice.` or `fix(billing): 🧾 Prevent duplicate charges`.
 
 ## When editing skills:
 - Use the narrowest possible edits when changing a skill file.

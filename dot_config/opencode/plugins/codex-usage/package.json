@@ -1,0 +1,5 @@
+{
+  "name": "opencode-codex-usage",
+  "type": "module",
+  "exports": { "./tui": "./tui.tsx" }
+}

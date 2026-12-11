@@ -1,109 +1,31 @@
 {
+  // Keep object keys in alphabetical order and preserve array order.
   "$schema": "https://opencode.ai/config.json",
-  "default_agent": "lead",
-  "instructions": [
-    "~/.config/opencode/AGENTS.md",
+  "agents": {
+    "build": { "disabled": true },
+    "explore": { "disabled": true },
+    "general": { "disabled": true },
+    "plan": { "disabled": true }
+  },
+  "model": "openai/gpt-6.2-sol#medium",
+  "permissions": [
+    // 🔒 Only engineering-lead grants an exception for oracle delegation.
+    { "action": "subagent", "resource": "oracle", "effect": "deny" }
   ],
-  "shell": "/bin/bash",
-  "update": "auto",
-  "worktree": {
-    "directory": ".worktrees"
-  },
-  "lsp": true,
-  "websearch": {
-    "provider": "exa"
-  },
+  "plugins": [
+    "-opencode.prompt.openai"
+  ],
   "providers": {
     "openai": {
       "settings": {
-        "textVerbosity": "high"
+        "textVerbosity": null
       }
     }
   },
-  "permissions": [
-    {
-      "action": "read",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "read",
-      "resource": "~/.zshrc.local",
-      "effect": "deny"
-    },
-    {
-      "action": "read",
-      "resource": "~/git/*/AGENTS.md",
-      "effect": "allow"
-    },
-    {
-      "action": "external_directory",
-      "resource": "*",
-      "effect": "ask"
-    },
-    {
-      "action": "external_directory",
-      "resource": "~/git/*",
-      "effect": "allow"
-    },
-    {
-      "action": "external_directory",
-      "resource": "~/.cache/opencode-tmp/*",
-      "effect": "allow"
-    },
-    { "action": "skill", "resource": "built-in-browser", "effect": "deny" },
-    { "action": "skill", "resource": "chrome-browser", "effect": "deny" },
-    { "action": "skill", "resource": "computer-use", "effect": "deny" },
-    { "action": "skill", "resource": "docs", "effect": "deny" },
-    { "action": "skill", "resource": "docx", "effect": "deny" },
-    { "action": "skill", "resource": "google-workspace", "effect": "deny" },
-    { "action": "skill", "resource": "import-memory", "effect": "deny" },
-    { "action": "skill", "resource": "morning", "effect": "deny" },
-    { "action": "skill", "resource": "pdf", "effect": "deny" },
-    { "action": "skill", "resource": "pptx", "effect": "deny" },
-    { "action": "skill", "resource": "xlsx", "effect": "deny" },
-    {
-      "action": "websearch",
-      "resource": "*",
-      "effect": "allow"
-    }
-  ],
-  "mcp": {
-    "servers": {
-      "1password": {
-        "type": "local",
-        "command": [
-          "/bin/bash",
-          "-c",
-          "(1password-mcp)"
-        ],
-        "disabled": true
-      }
-    }
-  },
-  "plugins": [
-    "-opencode.prompt.openai",
-    "-opencode.prompt.anthropic"
-  ],
   "references": {
     "opencode": {
-      "repository": "anomalyco/opencode",
-      "branch": "v2",
-      "description": "Use for OpenCode V2 implementation details and source"
-    }
-  },
-  "agents": {
-    "build": {
-      "disabled": true
-    },
-    "plan": {
-      "disabled": true
-    },
-    "general": {
-      "disabled": true
-    },
-    "explore": {
-      "disabled": true
+      "description": "Use for questions about OpenCode's upstream source code.",
+      "repository": "anomalyco/opencode"
     }
   }
 }

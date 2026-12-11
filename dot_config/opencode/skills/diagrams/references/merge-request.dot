@@ -1,0 +1,12 @@
+digraph skill_files {
+  virtual [label="Virtual skill?"];
+  manifest [label="Named SKILL.md?"];
+  listed [label="Sample virtual files"];
+  scan [label="Scan and sample files"];
+  empty [label="List no files"];
+
+  virtual -> listed [label="Yes", side=left];
+  virtual -> manifest [label="No", side=right];
+  manifest -> scan [label="Yes", side=left];
+  manifest -> empty [label="No", side=right];
+}

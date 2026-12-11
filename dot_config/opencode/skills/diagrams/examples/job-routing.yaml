@@ -1,6 +1,0 @@
-rules:
-  - target: edge
-    when: role == "bulk"
-    set:
-      color: bright_magenta
-      preset: thick

@@ -1,54 +1,41 @@
 {
-  "keybinds": {
-    "input.newline": "shift+return,ctrl+return,ctrl+j",
-    "prompt.queue": "alt+return"
-  },
+  "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
     "name": "opencode",
-    "mode": "dark"
+    "mode": "system"
   },
-  "plugins": [
-    "-oc-claude-usage",
-    "-oc-vertex-usage",
-    "-oc-cache-usage"
-  ],
   "diffs": {
     "wrap": "word",
     "view": "unified",
-    "single": false,
-    "tree": true
+    "tree": true,
+    "single": false
   },
   "session": {
-    "sidebar": "auto",
+    "sidebar": "hide",
     "scrollbar": false,
-    "thinking": "hide",
-    "image_preview": false,
-    "markdown": "rendered",
-    "new_location": "launch",
+    "thinking": "show",
     "verbosity": "high",
-    "permissions": "prompt"
+    "markdown": "rendered",
+    "permissions": "prompt",
+    "grouping": "none"
   },
   "animations": true,
   "tabs": {
-    "enabled": true,
     "layout": "vertical",
-    "scope": "cwd",
+    "mode": "on",
     "indicators": "status"
   },
-  "attention": {
-    "sound": true,
-    "volume": 0.30000000000000016,
-    "notifications": true
-  },
-  "debug": {
-    "turn_tokens": false,
-    "devtools": false
-  },
   "prompt": {
-    "image_preview": false,
     "paste": "full"
+  },
+  "attention": {
+    "notifications": true,
+    "sound": true
   },
   "terminal": {
     "copy": "select"
+  },
+  "debug": {
+    "devtools": false
   }
 }

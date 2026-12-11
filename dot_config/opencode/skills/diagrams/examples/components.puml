@@ -1,7 +1,0 @@
-@startuml
-rectangle "CLI" as cli
-rectangle "Read config" as config
-rectangle "Run job" as job
-cli --> config
-cli --> job
-@enduml

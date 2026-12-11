@@ -1,35 +1,43 @@
 ---
 name: diagrams
-description: Create and refine copyable text diagrams with phart. Use before drawing box-and-arrow sketches, pipelines, trees, Yes/No flowcharts, architecture diagrams, or dependency graphs for OpenCode, PR/MR descriptions, reviews, commit messages, and docs. Also use to render DOT or GraphML, style or split a dense graph, or export a diagram as SVG or HTML.
-compatibility: Recipes tested with phart 2.3.1. DOT, YAML styles, SVG outlines, and some graph layouts use optional dependencies available in phart[all].
+description: Use before drawing or revising diagrams for interactive chat or terminal sessions, merge requests or pull requests, and documentation. Covers flowcharts, Yes/No decision trees, workflows, architecture sketches, and hierarchy trees. Render every diagram with PHART and prefer Unicode box drawing. Use a Markdown table instead for rows and columns of data.
 ---
 
-# Diagrams with phart
+# Diagrams
 
-1. **Pick the reader's question.** Use a short left-to-right chain for a sequence, a top-down tree for hierarchy, or a top-down decision flow for branching. Use a Markdown table for rows and columns of values. Do not add nodes or connections just to fill space.
-2. **Choose the source.** Reuse an existing `.dot` or `.graphml` graph. For a new graph, start with DOT. For a one-off chat diagram, use the [copy-paste pipeline recipe](references/examples.md#1-pipeline-follow-a-request) to render from a temporary file without touching the project. For simple diagrams without DOT support, declare every node in a `.puml` file and connect them with `A --> B`. phart reads a subset of PlantUML relationships, not activity syntax such as `if`/`endif`; it can silently skip unsupported lines. Do not give phart untrusted Python files because it executes them.
-3. **Render, then inspect.** Use short component names, verbs for actions, and questions for decisions. Label both exits from each Yes/No decision on the edges, not just in a key, and trace each branch to an explicit outcome. Check that every node, arrow direction, label, and endpoint is correct in the actual output.
+Default to copy-pasteable Unicode text in a fenced, monospace code block. Use Unicode boxes, connectors, and arrows. Do not default to Mermaid, images, ASCII art, or color.
 
-Start with copyable Unicode text:
+## Design the diagram
+
+1. Decide what the reader should understand at a glance. Verify actual behavior against the source material before drawing it. Label proposals as proposed.
+2. Use a top-down flowchart for decisions, a tree for containment, or a small directed graph for component handoffs. Use arrows for flow or dependencies, not containment. Prefer prose when a diagram would only repeat a short list.
+3. Ask each binary decision as a question. Label both outgoing arrows `Yes` and `No`, close to the fork. Keep branch placement consistent when possible, but trust the labels, not the position. Give each path a clear action or outcome. For a nonbinary decision, name the actual outcomes instead.
+4. Keep labels short and specific. Prefer one idea per box. Avoid crossing lines, tabs, emoji, and color-only distinctions. Aim for 72 columns or fewer as a starting point. If the diagram gets wide or busy, shorten labels, change the layout, or split it into smaller diagrams.
+
+## Render with PHART
+
+Run `phart` to render every diagram you create or revise, including small trees and simple forks. Write DOT with stable IDs and display labels. Give readers the rendered Unicode text, not the DOT source or a manually drawn substitute.
 
 ```sh
-phart --charset unicode --colors none --edge-arrow-style unicode \
-  --whitespace ascii-space --labels --bboxes --layout layered graph.dot
+phart --output-format text --layout hierarchical --flow-direction down \
+  --charset unicode --bboxes --labels --edge-arrow-style unicode \
+  --colors none --node-spacing 8 --layer-spacing 4 diagram.dot
 ```
 
-- For a straight chain, start with `--flow right --uniform --layer-spacing 4` for an aligned row. Put details about each handoff in prose unless a label is needed to read the diagram. If the row is too wide, split it at a natural handoff (such as a queue), or use `--flow down`. For a decision tree, try `--layout hierarchical --edge-anchors ports` and increase `--node-spacing` until each branch label sits clearly on its edge. Verify visual placement; source order is not a guarantee.
-- For a dense graph, shorten labels or wrap them with `--node-label-width` first. Separate crowded arrows with ports and more spacing. If it still does not fit, lead with a small overview and split the details into meaningful views. Use constrained layout or pagination when the reader needs the full graph.
-- Prefer thin lines and no color for copy and paste. Do not rely on color alone to convey meaning. Avoid emoji or double-width glyphs inside the drawing unless you can preview the target renderer.
+The command was verified with PHART 2.3.1. If a flag is unavailable, check `phart --help` rather than guessing. Increase spacing if branch labels are cramped, or try `--edge-anchors ports` to separate arrows leaving the same box. Try `--binary-tree` with `side=left` and `side=right` on edges when exact child placement matters in a binary tree. If PHART is unavailable, rendering fails, or the output stays ambiguous after simplifying, explain the limitation and offer a prose equivalent instead of drawing a substitute.
 
-| Destination | Format |
-|---|---|
-| OpenCode session | Plain fenced code block. Aim for about 70 columns or less. Put a short takeaway outside the fence. |
-| PR/MR description or review | Plain fenced text by default. Go narrower for inline reviews, and preview on the target platform when available. |
-| Commit body | Plain text without fences or ANSI escapes. Keep the drawing at or below 72 columns and do not hard-wrap its lines. Use `--charset ascii` if the destination mangles Unicode. |
-| Docs, slides, or standalone preview | Use SVG when a crisp, scalable graphic is useful, or HTML for a browser preview. Add a caption or text summary describing the key relationships. |
+## Publish and check
 
-**Choose a recipe:** [Quick examples](references/examples.md) has a pipeline, a hierarchy, and a two-stage Yes/No flow with reusable sources. [Advanced recipes](references/advanced.md) covers DOT input, attribute styling, weighted edges, dense layouts, and export from the same source.
+| Surface | What to include |
+| --- | --- |
+| Interactive session | The smallest useful diagram and a sentence that explains the main takeaway. |
+| Merge request or pull request | A fenced diagram of the changed behavior. Say whether it shows the current or proposed state. Draft only unless authorized to post, and get an explicit `APPROVE` before posting a comment. |
+| Documentation | A stable heading, fenced Unicode text, and a short prose equivalent. For diagrams that are likely to change, keep DOT and the regeneration command nearby if that fits the repository. |
 
-If a command fails, check `phart --version` and `phart --help`. If a tool or extra is missing, use a supported input or a checked text fallback where practical. Do not install anything without permission, or say that an unrendered diagram came from phart.
+Inspect the rendered text in a monospace view before sharing. Trace every path from its source to its destination. Confirm every fork label is next to the right arrow, every terminal is reachable, and no accidental junction suggests a path that does not exist. Check that the code fence preserves spaces, the lines fit the target surface, and the key outcome is understandable in prose.
 
-Drafting is not posting. Follow the current approval rules for the exact text, action, and destination before sending or changing external communications.
+## Examples
+
+- [Interactive decision fork](references/interactive.md): why OpenCode stops scanning at a `SKILL.md` directory.
+- [Merge request workflow](references/merge-request.md): nested decisions for sampling OpenCode skill files.
+- [Documentation architecture](references/documentation.md): how OpenCode loads a skill, plus part of the built-in skill directory tree.

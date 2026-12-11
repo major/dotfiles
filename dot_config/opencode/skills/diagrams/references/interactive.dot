@@ -1,0 +1,8 @@
+digraph skill_discovery {
+  found [label="SKILL.md found?"];
+  record [label="Record and stop"];
+  scan [label="Check scan rules"];
+
+  found -> record [label="Yes", side=left];
+  found -> scan [label="No", side=right];
+}

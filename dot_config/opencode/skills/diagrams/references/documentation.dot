@@ -1,0 +1,10 @@
+digraph load_skill {
+  resolve [label="Resolve skill ID"];
+  check [label="Check permission"];
+  load [label="Load instructions and file metadata"];
+  prepare [label="Prepare tool output"];
+
+  resolve -> check;
+  check -> load;
+  load -> prepare;
+}
