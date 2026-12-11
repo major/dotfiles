@@ -17,7 +17,9 @@
     "verbosity": "high",
     "markdown": "rendered",
     "permissions": "prompt",
-    "grouping": "none"
+    "grouping": "auto",
+    "new_location": "launch",
+    "tps": true
   },
   "animations": true,
   "tabs": {
