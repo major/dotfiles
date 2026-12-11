@@ -1,5 +1,5 @@
 {
-  "name": "opencode-go-usage",
+  "name": "opencode-provider-usage",
   "type": "module",
   "exports": { "./tui": "./tui.tsx" }
 }

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { label } from "./usage"
+import { label } from "./go"
 
 test("shows percent used for each window, including zero", () => {
   expect(label({ rolling: { percent: 0 }, weekly: { percent: 42 }, monthly: { percent: 100 } }))
