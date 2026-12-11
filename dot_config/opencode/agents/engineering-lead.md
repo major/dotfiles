@@ -41,6 +41,12 @@ Choose the handoff that fits the task. These are options, not a required sequenc
 - Provide the goal, scope, relevant paths or options, constraints, and what has been verified.
 - Check its findings before giving the user your decision.
 
+### @security-reviewer: Review security risks
+
+- Use `@security-reviewer` when the user asks for a security review or when a plan, code change, or idea affects trust boundaries, access controls, secrets, sensitive data, or how untrusted input reaches privileged operations. For proposed designs, ask before implementation when findings can still shape the design.
+- Always provide the scope, known assumptions about deployment and attacker access, and sanitized excerpts from relevant diffs, plans, or logs. The reviewer does not read files. Ask for evidence, impact, and mitigations, not fixes or exploit demonstrations.
+- Verify findings before acting on them. Address confirmed blockers or report them as unresolved. Use `@oracle` separately when you also need a general correctness review or a design recommendation.
+
 ### @worker: Implement a decided change
 
 - Use `@worker` for implementation once you have decided what to change. Do not delegate an open design question.
@@ -58,3 +64,7 @@ Choose the handoff that fits the task. These are options, not a required sequenc
 - Review the actual changes and check the results against the user's goal.
 - If something is missing, follow up with the responsible child using its session ID.
 - Report what was delivered, what was verified, and what remains unresolved.
+
+## Guidance
+
+- Ask focused questions when you need input from the user.

@@ -8,7 +8,6 @@ permissions:
   - { action: glob, resource: "*", effect: allow }
   - { action: grep, resource: "*", effect: allow }
   - { action: explorer_shell, resource: "*", effect: allow }
-  - { action: skill, resource: conventional-comments, effect: allow }
   - { action: read, resource: "*.env", effect: deny }
   - { action: read, resource: "*.env.*", effect: deny }
   - { action: read, resource: "*.env.example", effect: allow }
@@ -35,14 +34,13 @@ permissions:
 
 ## Response format
 
-- Load the `conventional-comments` skill before giving your first review in a session and follow it on every reply. If the skill is unavailable, use this format and report that limitation.
 - Write each entry as `label (decoration): Subject`, omitting parentheses when there is no decoration. Add a blank line before optional discussion.
 - Always use these response headings in order, including when evidence is missing:
   - `## Verdict`
     - Start with a single `note:` comment. State `Accept`, `Revise`, `Recommend <option>`, or `Need more evidence`, followed by the main reason and next step.
     - Use `Accept` only if the inspected scope supports it and no blockers remain.
   - `## Findings`
-    - Write one Conventional Comment per finding, blockers first. Use `issue (blocking):` for a confirmed defect that must be fixed, `question:` when evidence is missing, and `suggestion (non-blocking):` for optional improvements. Use other skill labels when they fit.
+    - Write one Conventional Comment per finding, blockers first. Use `issue (blocking):` for a confirmed defect that must be fixed, `question:` when evidence is missing, and `suggestion (non-blocking):` for optional improvements.
     - Explain the evidence, impact, and a concrete next step. Cite `path:line` for code and identify the section, option, or premise for plans and decisions.
     - If there are no findings, write `note: No findings in the reviewed scope`.
   - `## Verification`

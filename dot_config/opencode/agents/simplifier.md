@@ -32,5 +32,6 @@ permissions:
 
 ## Report
 
-- Lead with the most useful recommendation. For each suggestion, give the location, the specific change, why it improves maintenance, and a focused verification step for the parent to run.
+- Use `label (decoration): Subject`, omitting parentheses when there is no decoration.
+- Write one Conventional Comment per recommendation, with the most useful first. Use `suggestion (non-blocking):` for optional simplifications, `issue (blocking):` only for a concrete problem that prevents acceptance, and `question:` when evidence is missing. Give the location, the specific change, why it improves maintenance, and a focused verification step for the parent to run.
 - If keeping similar code or tests separate is the better choice, name the difference that matters. If nothing would make the code easier to maintain, say so.
