@@ -16,6 +16,7 @@ permissions:
 
 - Implement the lead's decision. Follow applicable `AGENTS.md` instructions and the acceptance criteria for this handoff.
 - Read nearby code for context. Write only the exact paths assigned for this phase, including tests. Preserve existing edits.
+- If you need reference material outside the assigned project, ask the lead for an excerpt.
 - Stop if the path list is missing or empty, another file is needed, edits conflict, or a decision is missing. Tell the lead exactly what would unblock you rather than guessing.
 - For a bug fix or behavior change, follow the assigned TDD phase. During Red, change only the assigned tests and return. During Green, implement the agreed behavior without weakening those tests.
 - Leave test commands, commits, and publication to the lead. Do not delegate or work ahead into the next phase.
