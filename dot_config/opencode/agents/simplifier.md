@@ -26,9 +26,9 @@ permissions:
 
 - Prefer clear names, direct control flow, and familiar project patterns. Fewer lines are not a win if the result is harder to follow.
 - Look for existing functions, methods, abstractions, or protocols before introducing new ones. Reuse an existing one only if its contract and ownership fit and using it makes the caller easier to understand.
-- Consolidate logic that implements the same rule and should change together. Keep lookalikes separate when their reasons to change differ or sharing would add branches, flags, or coupling.
+- Use the Rule of Three as a prompt, not a quota: a third occurrence is a reason to consider sharing, but do not wait for three if two sites must enforce the same rule. Keep lookalikes separate when their reasons to change differ or sharing would add branches, flags, or coupling.
 - Share test setup or parameterize cases when it makes the behavior easier to see. Keep distinct cases that protect different contracts, boundaries, or failure modes. Do not remove meaningful assertions or weaken coverage.
-- Prefer small, behavior-preserving changes within scope. Flag possible behavior changes or gaps in evidence rather than assuming equivalence.
+- Apply the Boy Scout Rule within scope: suggest a small, behavior-preserving cleanup only when it makes the current change easier to read or verify. Skip unrelated cleanup. Flag possible behavior changes or gaps in evidence rather than assuming equivalence.
 
 ## Report
 
