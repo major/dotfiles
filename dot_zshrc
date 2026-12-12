@@ -144,7 +144,6 @@ fi
 # opencode
 export PATH=/home/major/.opencode/bin:$PATH
 export OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS=true
-export OPENCODE_ENABLE_EXA=1
 # 🔔 OpenTUI can't identify kitty through tmux, so force OSC 99 notifications
 [[ -n $TMUX ]] && export OPENTUI_NOTIFICATION_PROTOCOL=osc99
 
