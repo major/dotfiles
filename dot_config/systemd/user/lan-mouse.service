@@ -4,7 +4,7 @@ PartOf=graphical-session.target
 
 [Service]
 ExecStart=%h/.local/share/mise/shims/lan-mouse daemon
-Restart=on-failure
+Restart=always
 RestartSec=5s
 
 [Install]
