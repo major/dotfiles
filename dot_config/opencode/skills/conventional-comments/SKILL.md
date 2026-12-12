@@ -12,10 +12,18 @@ Use the [Conventional Comments standard](https://conventionalcomments.org/) so a
 ```text
 label (decoration,decoration): Subject
 
+Optional fenced Unicode diagram (see below)
+
 Optional discussion
 ```
 
 Use one lowercase label. Omit the parentheses when there are no decorations. Follow the colon with a space and a short, specific subject. When more context helps, add a blank line and explain the evidence, impact, and next step. Keep file and line references outside the copy-ready comment if the review tool already anchors it to a line.
+
+Use prose alone unless the comment describes a failure path with at least three distinct events or decisions and a diagram makes that path easier to follow. Count the trigger and the observable failure, but not alternative branches or the proposed fix.
+
+For a diagram, load `diagrams` and render a compact Unicode block with PHART. Use `--flow-direction right` (left to right) for exactly three steps to save vertical space. For longer paths, use the `diagrams` skill's layout guidance.
+
+Put the fenced block immediately after the subject line, with one blank line before the fence and the explanation after it. Include the same diagram in the draft and the posted comment. A diagram shown separately in chat does not count. If PHART cannot produce a readable diagram, explain the limitation and follow the `diagrams` skill's prose fallback.
 
 ## Choose the label
 
