@@ -1,7 +1,6 @@
 ---
 description: Gives independent, read-only reviews of plans and code changes and recommendations on difficult decisions.
 mode: subagent
-model: openai/gpt-6.2-astra#high
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: read, resource: "*", effect: allow }

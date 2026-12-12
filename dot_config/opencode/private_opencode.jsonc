@@ -7,9 +7,15 @@
   "$schema": "https://opencode.ai/config.json",
   "agents": {
     "build": { "disabled": true },
+    "engineering-lead": { "model": "openai/gpt-6.3-astra#medium" },
     "explore": { "disabled": true },
+    "explorer": { "model": "openai/gpt-6.1-terra#medium" },
     "general": { "disabled": true },
-    "plan": { "disabled": true }
+    "oracle": { "model": "openai/gpt-6.3-astra#xhigh" },
+    "plan": { "disabled": true },
+    "security-reviewer": { "model": "openai/gpt-6.2-sol#medium" },
+    "simplifier": { "model": "openai/gpt-6.2-sol#medium" },
+    "worker": { "model": "openai/gpt-6.2-sol#medium" }
   },
   "model": "openai/gpt-6.2-sol#medium",
   "permissions": [

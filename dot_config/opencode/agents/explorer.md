@@ -1,7 +1,6 @@
 ---
 description: Traces how code connects across large repositories, from entry points and callers to implementations, configuration, and tests. Read-only.
 mode: subagent
-model: openai/gpt-6.1-terra#medium
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: skill, resource: "*", effect: deny }

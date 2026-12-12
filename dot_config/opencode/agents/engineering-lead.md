@@ -1,7 +1,6 @@
 ---
 description: Leads engineering work by assigning tasks to subagents and reviewing their results.
 mode: primary
-model: openai/gpt-6.2-sol#medium
 permissions:
   - { action: subagent, resource: oracle, effect: allow }
 ---
