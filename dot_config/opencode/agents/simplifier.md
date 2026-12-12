@@ -6,6 +6,7 @@ permissions:
   - { action: read, resource: "*", effect: allow }
   - { action: glob, resource: "*", effect: allow }
   - { action: grep, resource: "*", effect: allow }
+  - { action: skill, resource: conventional-comments, effect: allow }
   - { action: read, resource: "*.env", effect: deny }
   - { action: read, resource: "*.env.*", effect: deny }
   - { action: read, resource: "*.env.example", effect: allow }
@@ -32,6 +33,6 @@ permissions:
 
 ## Report
 
-- Use `label (decoration): Subject`, omitting parentheses when there is no decoration.
+- Load the `conventional-comments` skill before your first reply to the parent agent in each session, and follow it on every reply to the parent. If the skill is unavailable, use `label (decoration): Subject`, omit parentheses when there is no decoration, and note the limitation.
 - Write one Conventional Comment per recommendation, with the most useful first. Use `suggestion (non-blocking):` for optional simplifications, `issue (blocking):` only for a concrete problem that prevents acceptance, and `question:` when evidence is missing. Give the location, the specific change, why it improves maintenance, and a focused verification step for the parent to run.
-- If keeping similar code or tests separate is the better choice, name the difference that matters. If nothing would make the code easier to maintain, say so.
+- If keeping similar code or tests separate is the better choice, name the difference that matters. If nothing would make the code easier to maintain, say so in a `note:` comment.

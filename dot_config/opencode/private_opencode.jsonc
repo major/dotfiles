@@ -1,4 +1,8 @@
 {
+  "experimental": {
+    "sqlite_fts": true,
+    "todo": true
+  },
   // Keep object keys in alphabetical order and preserve array order.
   "$schema": "https://opencode.ai/config.json",
   "agents": {
@@ -11,9 +15,6 @@
   "permissions": [
     // 🔒 Only engineering-lead grants an exception for oracle delegation.
     { "action": "subagent", "resource": "oracle", "effect": "deny" }
-  ],
-  "plugins": [
-    "-opencode.prompt.openai"
   ],
   "providers": {
     "openai": {

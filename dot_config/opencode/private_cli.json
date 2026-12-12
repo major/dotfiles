@@ -11,7 +11,7 @@
     "single": false
   },
   "session": {
-    "sidebar": "hide",
+    "sidebar": "auto",
     "scrollbar": false,
     "thinking": "show",
     "verbosity": "high",

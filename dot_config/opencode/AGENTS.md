@@ -10,6 +10,21 @@
 - Translate all times and dates to America/Chicago time unless specified otherwise.
 - Use the `question-tool` skill when deciding whether or how to ask me for input.
 
+## To-do lists
+
+For nontrivial work, use `todowrite` to show the steps I can actually
+follow. Aim for 5–8 items when the work warrants it, not as a quota.
+
+- Give each item one concrete action with a clear finish condition.
+- Split broad phases like "Implement" or "Verify" into distinct changes
+  or checks when they can be completed independently.
+- For bug fixes, track reproducing the issue, confirming a focused test
+  fails for the expected reason, fixing it, and verifying the fix as
+  separate items when applicable.
+- Revise the list when investigation reveals new work. Mark each item
+  complete when it is done, not at the end of the whole task.
+- Keep simple tasks short. Don't add filler to hit the target.
+
 ## Emoji usage
 
 - Use emojis by default in chat replies, progress updates, code, code comments, code reviews, and merge request titles and descriptions. Use them to condense information, add emphasis or humor, or draw attention to something important.
