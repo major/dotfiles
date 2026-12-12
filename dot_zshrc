@@ -177,3 +177,6 @@ bindkey -M vicmd '^F' fzf-cd-widget
 
 # https://github.com/anomalyco/opentui/issues/1654
 export OPENTUI_FORCE_UNICODE=1
+
+# Pi
+export PATH="/home/major/bin:$PATH"
