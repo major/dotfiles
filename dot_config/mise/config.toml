@@ -5,15 +5,15 @@ auto_install = false
 [tools]
 # Language runtimes
 bun = "1.4.5"
-go = "1.27.4"
+go = "1.27.5"
 
 # Backup
 restic = "0.20.0"
 "github:creativeprojects/resticprofile" = "0.35.0"
 
 # Kubernetes and GitOps
-flux2 = "2.10.1"
-kubectl = "1.37.3"
+flux2 = "2.10.2"
+kubectl = "1.37.4"
 kubeseal = "0.41.2"
 kustomize = "5.8.3"
 helm = "4.3.3"
@@ -22,14 +22,14 @@ stern = "1.35.0"
 kubeswitch = "0.9.3"
 
 # Source hosting
-github-cli = "2.106.1"
-glab = "1.135.0"
+github-cli = "2.107.0"
+glab = "1.138.0"
 
 # Infrastructure and releases
-aws-cli = "2.43.3"
+aws-cli = "2.43.7"
 terraform = "1.17.3"
-goreleaser = "2.20.5"
-golangci-lint = "2.15.0"
+goreleaser = "2.20.6"
+golangci-lint = "2.16.0"
 oras = "1.4.0"
 
 # Encryption: age also provides age-keygen.
@@ -40,7 +40,7 @@ sops = "3.13.3"
 lazygit = "0.67.0"
 
 # Site generation and photo uploads
-hugo-extended = "0.171.1"
+hugo-extended = "0.172.1"
 "github:simulot/immich-go" = "1.21.3"
 
 # Tools without registry shorthands
@@ -48,7 +48,7 @@ hugo-extended = "0.171.1"
 
 # The registry's ant package is Apache Ant, not the Anthropic CLI.
 [tools."github:anthropics/anthropic-cli"]
-version = "2.16.0"
+version = "2.19.0"
 asset_pattern = "ant_{{ version }}_linux_amd64.tar.gz"
 filter_bins = ["ant"]
 
@@ -59,12 +59,12 @@ rename_exe = "lan-mouse"
 
 [tools."http:coderabbit"]
 # renovate: datasource=custom.coderabbit-cli depName=coderabbit-cli
-version = "0.9.8"
+version = "0.9.9"
 url = "https://cli.coderabbit.ai/releases/{{ version }}/coderabbit-linux-x64.zip"
 rename_exe = "coderabbit"
 
 [tools.oc]
-version = "5.0.1"
+version = "5.0.4"
 platforms.linux-x64.url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/{{ version }}/openshift-client-linux-amd64-rhel9.tar.gz"
 # Expose only oc, not the archive's bundled kubectl.
 bin_path = "bin"
