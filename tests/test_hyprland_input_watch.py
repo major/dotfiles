@@ -228,18 +228,29 @@ class WatcherTests(unittest.TestCase):
         self.assertFalse(self.desktop.monitors[0]["disabled"])
         self.assertFalse(self.watcher.owned)
 
-    def test_manual_reenable_stops_the_watcher_without_fighting(self):
-        """Respect an external enable while the alternate input is selected."""
+    def test_manual_reenable_waits_for_confirmed_displayport(self):
+        """Respect an override until two consecutive DisplayPort readings."""
         self.switch_away()
         self.desktop.monitors[0]["disabled"] = False
         self.desktop.source = subprocess.TimeoutExpired("ddcutil", 8)
 
-        keep_running = self.watcher.step()
-        self.watcher.close()
-
-        self.assertFalse(keep_running)
+        self.assertTrue(self.watcher.step())
         self.assertFalse(self.watcher.owned)
+        self.switch_away()
+        self.desktop.source = "VCP 60 SNC x0f\n"
+        self.assertTrue(self.watcher.step())
+        self.switch_away()
         self.assertEqual(len(self.desktop.actions), 1)
+
+        self.desktop.source = "VCP 60 SNC x0f\n"
+        self.assertTrue(self.watcher.step())
+        self.assertTrue(self.watcher.step())
+        self.desktop.source = "VCP 60 SNC x11\n"
+        self.assertTrue(self.watcher.step())
+        self.assertEqual(len(self.desktop.actions), 1)
+        self.assertTrue(self.watcher.step())
+        self.assertTrue(self.desktop.monitors[0]["disabled"])
+        self.assertEqual(len(self.desktop.actions), 2)
 
     def test_disable_applied_despite_timeout_is_still_owned(self):
         """Retain ownership when the IPC request succeeds after timing out."""
@@ -289,8 +300,10 @@ class WatcherTests(unittest.TestCase):
                 self.desktop.monitors[0]["disabled"] = False
                 self.desktop.source = subprocess.TimeoutExpired("ddcutil", 8)
 
-                self.assertFalse(self.watcher.step())
+                self.assertTrue(self.watcher.step())
                 self.assertFalse(self.watcher.owned)
+                self.switch_away()
+                self.assertEqual(len(self.desktop.actions), 1)
 
     def test_verification_uses_one_deadline(self):
         """Cap the whole verification phase, not just each individual query."""
@@ -306,6 +319,8 @@ class WatcherTests(unittest.TestCase):
         ]
         self.assertEqual(len(verification_calls), 1)
         self.assertEqual(verification_calls[0].kwargs["timeout"], 1.5)
+        self.switch_away()
+        self.assertEqual(len(self.desktop.actions), 1)
 
     def test_failed_query_while_disabled_keeps_the_existing_layout(self):
         """A DDC failure must not restore or repeatedly disable an owned output."""

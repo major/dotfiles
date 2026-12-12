@@ -98,6 +98,7 @@ class Watcher:
         self.stop = threading.Event()
         self.owned = False
         self.verified = False
+        self.waiting_for_active = False
         self.candidate = None
         self.samples = 0
         self.last_error = None
@@ -107,6 +108,14 @@ class Watcher:
         if message != self.last_error:
             LOG.warning("%s", message)
             self.last_error = message
+
+    def wait_for_active(self, reason):
+        """Release ownership and require fresh DisplayPort samples to rearm."""
+        self.owned = False
+        self.verified = False
+        self.waiting_for_active = True
+        self.candidate, self.samples = None, 0
+        LOG.info("%s; waiting for confirmed DisplayPort input", reason)
 
     def change(self, disabled):
         """Recheck identity and safety immediately before a verified mutation."""
@@ -167,44 +176,36 @@ class Watcher:
                 time.sleep(min(0.1, remaining))
 
         if disabled and observed is not None and observed["disabled"] is False:
-            self.owned = False
-            self.verified = False
+            self.wait_for_active("left output is still enabled after a disable attempt")
         self.report(error_message or "monitor state change could not be confirmed")
         return False
 
     def step(self):
-        """Process one observation, stopping rather than fighting an override."""
+        """Process one observation, waiting for DisplayPort after an override."""
         try:
             left = find_monitor(read_monitors(), LEFT_SERIAL)
-            if self.owned and not self.verified and left is not None:
-                # Recover an interrupted verification without adopting a
-                # display that was disabled before this process started.
-                self.verified = left["disabled"]
-                self.owned = left["disabled"]
-                if not self.owned:
-                    self.candidate, self.samples = None, 0
-                    LOG.info(
-                        "left output is enabled after an uncertain disable; stopping"
+            # 🔎 Check overrides even if the next DDC query fails.
+            if self.owned and left is not None:
+                if left["disabled"] is False:
+                    self.wait_for_active(
+                        "left output was re-enabled externally"
+                        if self.verified
+                        else "left output is enabled after an uncertain disable"
                     )
-                    return False
-            # Check overrides even if the next DDC query fails.
-            if (
-                self.owned
-                and self.verified
-                and left is not None
-                and left["disabled"] is False
-            ):
-                self.owned = False
-                self.verified = False
-                LOG.info("left output was re-enabled externally; stopping")
-                return False
+                    return True
+                self.verified = True
             source = read_input()
             if source == self.candidate:
                 self.samples = min(self.samples + 1, 2)
             else:
                 self.candidate, self.samples = source, 1
             if self.samples == 2 and not self.stop.is_set():
-                if source == DISPLAYPORT and self.owned:
+                if self.waiting_for_active:
+                    if source == DISPLAYPORT:
+                        self.waiting_for_active = False
+                        self.candidate, self.samples = None, 0
+                        LOG.info("DisplayPort input confirmed; monitoring rearmed")
+                elif source == DISPLAYPORT and self.owned:
                     self.change(False)
                 elif source != DISPLAYPORT and not self.owned:
                     self.change(True)
