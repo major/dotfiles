@@ -9,6 +9,8 @@ Use the [Conventional Commits 1.0.0 specification](https://www.conventionalcommi
 
 ## Format
 
+When drafting or rewriting a subject, load `gitmoji` if not already loaded and start the description with one Unicode emoji unless the user or repository requires otherwise. Treat emoji use as a style preference, not a validation rule.
+
 ```text
 <type>[optional scope][!]: <short description>
 
@@ -36,17 +38,17 @@ Use the [Conventional Commits 1.0.0 specification](https://www.conventionalcommi
 Subject lines only:
 
 ```text
-fix(parser): accept empty arrays
+fix(parser): 🐛 accept empty arrays
 ```
 
 ```text
-feat(cli): add JSON output to the status command
+feat(cli): ✨ add JSON output to the status command
 ```
 
 Complete commit message:
 
 ```text
-feat(api)!: replace the legacy status endpoint
+feat(api)!: 💥 replace the legacy status endpoint
 
 BREAKING CHANGE: Clients must use /v2/status instead of /v1/status.
 ```
