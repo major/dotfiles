@@ -22,13 +22,6 @@
     // 🔒 Only engineering-lead grants an exception for oracle delegation.
     { "action": "subagent", "resource": "oracle", "effect": "deny" }
   ],
-  "providers": {
-    "openai": {
-      "settings": {
-        "textVerbosity": null
-      }
-    }
-  },
   "references": {
     "opencode": {
       "description": "Use for questions about OpenCode's upstream source code.",
