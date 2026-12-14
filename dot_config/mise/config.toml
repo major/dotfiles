@@ -23,7 +23,7 @@ kubeswitch = "0.9.3"
 
 # Source hosting
 github-cli = "2.107.0"
-glab = "1.138.0"
+glab = "1.139.0"
 
 # Infrastructure and releases
 aws-cli = "2.43.7"
@@ -37,10 +37,10 @@ age = "1.4.0"
 sops = "3.13.3"
 
 # Terminal tools
-lazygit = "0.67.0"
+lazygit = "0.68.0"
 
 # Site generation and photo uploads
-hugo-extended = "0.172.1"
+hugo-extended = "0.172.2"
 "github:simulot/immich-go" = "1.21.3"
 
 # Tools without registry shorthands
