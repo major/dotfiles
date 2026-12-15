@@ -18,7 +18,8 @@ description: Use when preparing a code change for a GitHub pull request or GitLa
 - **Behavior change:** Write the regression test first. Observe it fail for the expected reason, implement the change, then rerun it and the preservation checks.
 - **Existing branch:** Verify against the base in isolation when practical. Never claim an unobserved Red run.
 - Run only trusted checks in the working environment. If a check would execute untrusted code or configuration, run it only in credential-free isolation or report that it was not run.
-- Record test commands and results.
+- Run the smallest relevant tests serially by default. Inspect aggregate targets before running them. Do not start or delegate a full suite or other heavy local check without explicit user approval; use the project's documented runner with CPU and memory limits, or leave the check pending.
+- Record local commands and results, CI evidence for the candidate revision, and checks that remain pending. Use CI results only when the project accepts them for the required gate.
 
 ## Stack commits in one PR/MR
 
@@ -71,7 +72,7 @@ Share repository data only with review tools authorized to receive it.
 ### Oracle review: at most three requests
 
 - Count each review request when sent, even if it returns no usable result. The initial review and at most two re-reviews share one budget for the proposal. A new head or Oracle session does not reset it.
-- For each request, record the exact base and head commit IDs and send the matching diff, commit order, description, diagram, and test results. On re-review, summarize what changed and how prior blockers were addressed.
+- For each request, record the exact base and head commit IDs and send the matching diff, commit order, description, diagram, and local and CI test results, including pending checks. On re-review, summarize what changed and how prior blockers were addressed.
 - The engineering lead verifies findings. A review is complete only if `@oracle` returns a conclusion covering the submitted candidate and requested scope.
 - Stop once a completed review covers the current candidate with no unresolved blockers. The lead may recheck description wording locally against the reviewed diff, even after request three, if no claim or other review input changes. A local recheck cannot clear a blocker or replace a missing or incomplete review.
 - Any change to a reviewed input requires re-review, except for the wording-only case above. If a review is needed and a request remains, fix confirmed blockers within scope. Follow step 1's recheck rules, then refresh the description and diagram before resending.

@@ -7,7 +7,8 @@
 - Prefer Unicode boxes, trees, and art over ASCII or Mermaid diagrams. Load the `diagrams` skill before drawing any diagram. Use a Markdown table for rows and columns of data. I am a visual learner.
 - Find personal repos in ~/git/major and work repos in ~/git/redhat.
 - Use gender neutral language. Never assume someone's gender from their name.
-- Translate all times and dates to America/Chicago time unless specified otherwise.
+- Display all dates and times in `America/Chicago` unless I specify otherwise. In OpenCode Code Mode, keep source timestamps with their original offsets and convert them for display outside the sandbox using a time-zone-aware tool. Do not use `Intl` in Code Mode or assume a fixed UTC offset.
+  - Example with GNU `date`: `TZ=America/Chicago date -d "$timestamp" '+%Y-%m-%d %H:%M %Z'`.
 - Use the `question-tool` skill when deciding whether or how to ask me for input.
 
 ## To-do lists
@@ -55,7 +56,15 @@ follow. Aim for 5–8 items when the work warrants it, not as a quota.
 - Add the minimum tests needed to cover what you add or modify, and nothing more. Aggressively remove unneeded or redundant tests after changing tests or production code.
 - Keep tests fast and deterministic. Avoid unnecessary sleeps, expensive workloads, and CPU-heavy concurrency, especially on developer laptops with Crowdstrike Falcon sensors. Use the smallest realistic inputs that verify the behavior.
 
+## Local verification
+
+- Run the smallest relevant set of tests serially by default. Check what aggregate targets such as `make check` actually run before invoking them.
+- Do not start or delegate a full suite or other heavy local check without explicit user approval. For an approved run, use the project's documented runner with CPU and memory limits. If you cannot apply those limits, leave the check pending rather than running it uncapped.
+- Keep required verification gates. Use CI results for the revision under verification when the project accepts them, and report candidate CI evidence and any required checks still pending.
+
 ## When working with git worktrees and branches:
+- Use a dedicated Git worktree on a named branch whenever you make or review changes, even if the review is read-only. Reuse the session's worktree if it is already set up for that task. Read-only questions that do not involve reviewing a change can use the current checkout.
+- A safe object-only review never checks out an untrusted revision and does not need a separate checkout.
 - Never make a worktree with a detached HEAD.
 - Clean up the local branch and worktree immediately after creating or pushing to an MR/PR, or when all tasks in the session are done. Never convert a repository into a bare repo while cleaning up.
 - Clean up your temporary files in ~/.cache/opencode-tmp often, so they do not pile up.
