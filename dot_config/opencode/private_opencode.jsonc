@@ -15,8 +15,9 @@
     "plan": { "disabled": true },
     "security-reviewer": { "model": "openai/gpt-6.2-sol#medium" },
     "simplifier": { "model": "openai/gpt-6.2-sol#medium" },
-    "worker": { "model": "openai/gpt-6.2-sol#medium" }
+    "worker": { "model": "openai/gpt-6.1-terra#high" }
   },
+  "default_agent": "engineering-lead",
   "model": "openai/gpt-6.2-sol#medium",
   "permissions": [
     // 🔒 Only engineering-lead grants an exception for oracle delegation.

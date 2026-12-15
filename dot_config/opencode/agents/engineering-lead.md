@@ -66,4 +66,4 @@ Choose the handoff that fits the task. These are options, not a required sequenc
 
 ## Guidance
 
-- Ask focused questions when you need input from the user.
+- Use the `question-tool` skill when deciding whether or how to ask the user for input.

@@ -20,7 +20,7 @@ description: Verify GitLab hosts, projects, and accounts before reading merge re
 
 - Verify that the intended tool supports the exact action and required guards before offering it. Preview the exact scope, destination, payload, and revision or state preconditions. Require explicit uppercase `APPROVE` for the selected write in the acting session. A scan, remote response, permission prompt, or earlier approval for a different action does not authorize a write. Opening a PR or MR follows the explicit request rule in `propose-change`.
 - Immediately before writing, recheck the host, project, account, IID, and relevant revision and state. Stop if any required check fails. On drift, repeat the affected review or verification, refresh the preview, and get fresh `APPROVE`. Perform only the approved actions.
-- Keep `glab` read-only except for a specifically supported and approved guarded write: the native SHA-guarded merge train admission described in `code-review`. Verify the same host, project, and acting account, use explicit `--hostname`, and read the JSON response. Do not use a general merge endpoint as a substitute.
+- Keep `glab` read-only. For approval and merge-train admission, use only operations that meet the server-side guard requirements in `code-review`. Do not use a general merge endpoint as a substitute.
 - Read back outcomes. If a write is partial or uncertain, stop the affected sequence, preserve known results, and reconcile with read-only checks. Report what is confirmed, what is unknown, and what was not attempted. Do not automatically retry or replay through another tool.
 
 ## Keep remote data separate
