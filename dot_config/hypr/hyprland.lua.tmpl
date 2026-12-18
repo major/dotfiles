@@ -13,9 +13,9 @@ hl.monitor({ output = "DP-2", mode = "preferred", position = "auto-right", scale
 ---- MY PROGRAMS ----
 ---------------------
 
-local terminal = "kitty"
+local terminal = "uwsm app -- kitty"
 local fileManager = "nautilus"
-local menu = "wofi --show drun"
+local menu = "uwsm app -- wofi --show drun"
 
 local screenshot = "hyprshot -m region --clipboard-only"
 local windowScreenshot = "hyprshot -m window --clipboard-only"
@@ -29,32 +29,14 @@ local emojiPicker = "rofimoji --action copy --selector wofi --clipboarder wl-cop
 -------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("uwsm app -- nm-applet")
     hl.exec_cmd("uwsm app -- waybar")
     hl.exec_cmd("uwsm app -- hyprpaper")
-    hl.exec_cmd("uwsm app -s b -- /usr/libexec/polkit-gnome-authentication-agent-1")
+    hl.exec_cmd("systemctl --user start hypridle.service")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent.service")
 {{- if eq .chezmoi.hostname "amdbox" }}
     hl.exec_cmd("uwsm app -s b -t service -u hyprland-input-watch.service -p TimeoutStopSec=60s -- {{ .chezmoi.homeDir }}/bin/hyprland-input-watch")
 {{- end }}
 end)
-
--------------------------------
----- ENVIRONMENT VARIABLES ----
--------------------------------
-
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("GDK_BACKEND", "wayland,x11,*")
-hl.env("QT_QPA_PLATFORM", "wayland;xcb")
-hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
-hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
-hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
-hl.env("SDL_VIDEODRIVER", "wayland")
-hl.env("CLUTTER_BACKEND", "wayland")
-hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
-hl.env("XDG_SESSION_TYPE", "wayland")
-hl.env("XDG_SESSION_DESKTOP", "Hyprland")
-hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
 -----------------------
 ---- LOOK AND FEEL ----
@@ -241,7 +223,7 @@ local mainMod = "SUPER"
 
 hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + M", hl.dsp.exit())
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("uwsm stop"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
