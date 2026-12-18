@@ -1,5 +1,9 @@
 Host *
+{{- if has .chezmoi.hostname .onePasswordSSHHosts }}
+        IdentityAgent ~/.1password/agent.sock
+{{- else }}
         IdentityAgent SSH_AUTH_SOCK
+{{- end }}
         ControlMaster auto
         ControlPath ~/.ssh/cm/%C
         ControlPersist 10m

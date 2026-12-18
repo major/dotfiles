@@ -55,10 +55,16 @@ export HISTTIMEFORMAT="[%F %T] "
 export HISTFILESIZE=1000000000
 export HISTSIZE=1000000000
 
+{{- if has .chezmoi.hostname .onePasswordSSHHosts }}
+
+export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+{{- else }}
+
 # Always use the systemd ssh-agent, in local and SSH sessions alike.
 if [[ -S "${XDG_RUNTIME_DIR:-/run/user/$UID}/ssh-agent.socket" ]]; then
   export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$UID}/ssh-agent.socket"
 fi
+{{- end }}
 
 # ensure gpg works properly in each terminal.
 export GPG_TTY="$(tty)"

@@ -1,0 +1,5 @@
+{{ if has .chezmoi.hostname .onePasswordSSHHosts -}}
+SSH_AUTH_SOCK=${HOME}/.1password/agent.sock
+{{ else -}}
+SSH_AUTH_SOCK=${XDG_RUNTIME_DIR}/ssh-agent.socket
+{{ end -}}
