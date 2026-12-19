@@ -59,7 +59,7 @@ rename_exe = "lan-mouse"
 
 [tools."http:coderabbit"]
 # renovate: datasource=custom.coderabbit-cli depName=coderabbit-cli
-version = "0.9.9"
+version = "1.0.0"
 url = "https://cli.coderabbit.ai/releases/{{ version }}/coderabbit-linux-x64.zip"
 rename_exe = "coderabbit"
 
