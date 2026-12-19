@@ -6,6 +6,10 @@ tests
 .config/opencode/node_modules
 .config/nvim/lazy-lock.json
 
+{{ if or (ne .chezmoi.hostname "legolas") (ne .chezmoi.destDir .chezmoi.homeDir) -}}
+setup-p14s-speakers.sh
+{{ end -}}
+
 # Local credentials, instruction overrides, and project artifacts
 .config/home-audio/settings
 .ssh/known_hosts.home-audio
