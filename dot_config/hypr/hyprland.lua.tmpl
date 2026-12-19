@@ -279,6 +279,11 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+{{- if eq .chezmoi.hostname "legolas" }}
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.exec_cmd("playerctl next"))
+hl.bind(mainMod .. " + CTRL + left", hl.dsp.exec_cmd("playerctl previous"))
+hl.bind(mainMod .. " + CTRL + down", hl.dsp.exec_cmd("playerctl play-pause"))
+{{- end }}
 
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })' && sleep 1 && hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'"), { locked = true })
 
