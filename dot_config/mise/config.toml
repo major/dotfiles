@@ -57,12 +57,6 @@ version = "0.11.0"
 asset_pattern = "lan-mouse-linux-x86_64"
 rename_exe = "lan-mouse"
 
-[tools."http:coderabbit"]
-# renovate: datasource=custom.coderabbit-cli depName=coderabbit-cli
-version = "0.9.9"
-url = "https://cli.coderabbit.ai/releases/{{ version }}/coderabbit-linux-x64.zip"
-rename_exe = "coderabbit"
-
 [tools.oc]
 version = "5.0.4"
 platforms.linux-x64.url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/{{ version }}/openshift-client-linux-amd64-rhel9.tar.gz"

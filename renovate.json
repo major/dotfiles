@@ -68,10 +68,6 @@
     }
   ],
   "customDatasources": {
-    "coderabbit-cli": {
-      "defaultRegistryUrlTemplate": "https://cli.coderabbit.ai/releases/latest/VERSION",
-      "format": "plain"
-    },
     "openshift-stable": {
       "defaultRegistryUrlTemplate": "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable/sha256sum.txt",
       "format": "plain"
