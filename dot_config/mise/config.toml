@@ -37,6 +37,7 @@ age = "1.4.0"
 sops = "3.13.3"
 
 # Terminal tools
+herdr = "0.9.5"
 lazygit = "0.68.0"
 
 # Site generation and photo uploads
