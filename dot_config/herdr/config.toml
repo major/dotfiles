@@ -1,0 +1,26 @@
+onboarding = false
+
+[keys]
+# tmux-style splits and pane navigation, with Herdr's defaults as aliases.
+split_vertical = ["prefix+%", "prefix+v"]
+split_horizontal = ['prefix+"', "prefix+minus"]
+focus_pane_left = ["prefix+left", "prefix+h"]
+focus_pane_down = ["prefix+down", "prefix+j"]
+focus_pane_up = ["prefix+up", "prefix+k"]
+focus_pane_right = ["prefix+right", "prefix+l"]
+
+previous_tab = ["prefix+p", "alt+left"]
+next_tab = ["prefix+n", "alt+right"]
+detach = ["prefix+d", "prefix+q"]
+rename_tab = ["prefix+,", "prefix+shift+t"]
+cycle_pane_next = ["prefix+o", "prefix+tab"]
+last_pane = "prefix+;"
+open_notification_target = "prefix+alt+o"
+workspace_picker = "prefix+s"
+goto = ["prefix+w", "prefix+g"]
+
+[ui]
+prompt_new_tab_name = false
+tab_bar_position = "bottom"
+pane_gaps = false
+pane_outer_borders = false
