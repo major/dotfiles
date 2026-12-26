@@ -1,0 +1,33 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Validate strict JSON without reserializing local values as floating-point numbers. */ -}}
+{{- $input := .chezmoi.stdin | default "{}" -}}
+{{- if not (kindIs "map" (mustFromJson $input)) -}}
+  {{- fail "Pi settings.json must contain a JSON object" -}}
+{{- end -}}
+{{- $settings := parseJsonc $input -}}
+{{- /* Keep the portable preferences here; leave all other keys local. */ -}}
+{{- $portable := dict
+  "defaultProvider" "openai-codex"
+  "defaultModel" "gpt-6.2-sol"
+  "defaultThinkingLevel" "high"
+  "theme" "tokyo-night"
+  "packages" (list
+    "npm:@juicesharp/rpiv-btw"
+    "npm:@juicesharp/rpiv-ask-user-question"
+    "npm:pi-fast"
+    "npm:pi-powerline-footer"
+  )
+  "hideThinkingBlock" true
+-}}
+{{- range $key, $value := $portable -}}
+  {{- $settings = addValueAtPathJsonc (printf "/%s" $key) $value $settings -}}
+{{- end -}}
+{{- /* Reject conflicting duplicate keys rather than silently leaving a stale preference. */ -}}
+{{- $rendered := formatJsonc $settings -}}
+{{- $effective := mustFromJson $rendered -}}
+{{- range $key, $value := $portable -}}
+  {{- if ne (mustToJson (index $effective $key)) (mustToJson $value) -}}
+    {{- fail (printf "Pi settings.json could not update %s unambiguously" $key) -}}
+  {{- end -}}
+{{- end -}}
+{{- $rendered }}
