@@ -1,0 +1,27 @@
+{
+  "colors": {
+    "model": "#bb9af7",
+    "shellMode": "accent",
+    "path": "#73daca",
+    "gitDirty": "warning",
+    "gitClean": "success",
+    "thinking": "thinkingOff",
+    "thinkingMinimal": "thinkingMinimal",
+    "thinkingLow": "thinkingLow",
+    "thinkingMedium": "thinkingMedium",
+    "thinkingHigh": "thinkingHigh",
+    "thinkingXhigh": "thinkingXhigh",
+    "thinkingMax": "thinkingMax",
+    "context": "dim",
+    "contextWarn": "warning",
+    "contextError": "error",
+    "cacheHit": "success",
+    "cacheHitWarn": "warning",
+    "cacheHitError": "error",
+    "cost": "text",
+    "tokens": "muted",
+    "queue": "accent",
+    "separator": "dim",
+    "border": "borderMuted"
+  }
+}

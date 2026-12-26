@@ -22,3 +22,16 @@ setup-p14s-speakers.sh
 .config/opencode/**/.ruff_cache
 .config/opencode/**/__pycache__
 .config/opencode/**/*.bak
+
+# Pi credentials, local state, and generated caches.
+# Keep settings.json eligible for its chezmoi modifier; Git excludes raw snapshots.
+.pi/agent/auth.json
+.pi/agent/trust.json
+.pi/agent/models-store.json
+.pi/agent/extensions/pi-fast-install.json
+.pi/agent/sessions/**
+.pi/agent/install/**
+.pi/agent/bin/**
+.pi/agent/npm/**
+.pi/agent/git/**
+.pi/context-mode/**
