@@ -34,6 +34,7 @@ import {
 import { Container, Markdown, Spacer, Text } from "@earendil-works/pi-tui";
 import { Type } from "typebox";
 import { type AgentConfig, type AgentScope, discoverAgents } from "./agents.ts";
+import { requireProjectAgentApproval } from "./project-agent-approval.ts";
 
 const MAX_PARALLEL_TASKS = 8;
 const MAX_CONCURRENCY = 4;
@@ -644,9 +645,6 @@ const SubagentParams = Type.Object({
 	tasks: Type.Optional(Type.Array(TaskItem, { description: "Array of {agent, task} for parallel execution" })),
 	chain: Type.Optional(Type.Array(ChainItem, { description: "Array of {agent, task} for sequential execution" })),
 	agentScope: Type.Optional(AgentScopeSchema),
-	confirmProjectAgents: Type.Optional(
-		Type.Boolean({ description: "Prompt before running project-local agents. Default: true.", default: true }),
-	),
 	cwd: Type.Optional(Type.String({ description: "Working directory for the agent process (single mode)" })),
 });
 
@@ -667,6 +665,7 @@ export default function (pi: ExtensionAPI) {
 			"Modes: single (agent + task), parallel (tasks array), chain (sequential with {previous} placeholder).",
 			`Default agent scope is "user" (from ${path.join(getAgentDir(), "agents")}).`,
 			`To enable project-local agents in ${CONFIG_DIR_NAME}/agents, set agentScope: "both" (or "project").`,
+			"Project-local agents require user approval in the Pi TUI for each dispatch.",
 		].join(" "),
 		parameters: SubagentParams,
 
@@ -678,9 +677,7 @@ export default function (pi: ExtensionAPI) {
 				model: ctx.model ? `${ctx.model.provider}/${ctx.model.id}` : undefined,
 				thinkingLevel: ctx.thinkingLevel,
 			};
-			const discovery = discoverAgents(ctx.cwd, agentScope);
-			const agents = discovery.agents;
-			const confirmProjectAgents = params.confirmProjectAgents ?? true;
+			const agents = discoverAgents(ctx.cwd, agentScope).agents;
 
 			const hasChain = (params.chain?.length ?? 0) > 0;
 			const hasTasks = (params.tasks?.length ?? 0) > 0;
@@ -709,49 +706,31 @@ export default function (pi: ExtensionAPI) {
 				};
 			}
 
-			const resolvedChain = (params.chain ?? []).map((step) =>
-				resolveAgent(ctx.cwd, agentScope, step.agent, step.cwd),
-			);
-			const resolvedTasks = (params.tasks ?? []).map((task) =>
-				resolveAgent(ctx.cwd, agentScope, task.agent, task.cwd),
-			);
-			const resolvedSingle = params.agent ? resolveAgent(ctx.cwd, agentScope, params.agent, params.cwd) : undefined;
+			if (params.tasks && params.tasks.length > MAX_PARALLEL_TASKS) {
+				return {
+					content: [
+						{
+							type: "text",
+							text: `Too many parallel tasks (${params.tasks.length}). Max is ${MAX_PARALLEL_TASKS}.`,
+						},
+					],
+					details: makeDetails("parallel", true)([]),
+				};
+			}
 
-			if ((agentScope === "project" || agentScope === "both") && confirmProjectAgents && ctx.hasUI) {
-				/** Agents selected by the active dispatch mode for trust checks. */
-				let selectedAgents: ResolvedAgent[] = [];
-				if (hasChain) selectedAgents = resolvedChain;
-				else if (hasTasks) selectedAgents = resolvedTasks;
-				else if (resolvedSingle) selectedAgents = [resolvedSingle];
-				/** Requested project agents, deduplicated by definition path. */
-				const projectAgentsByPath = new Map<string, AgentConfig>();
-				for (const resolved of selectedAgents) {
-					if (resolved.agent?.source === "project") {
-						projectAgentsByPath.set(resolved.agent.filePath, resolved.agent);
-					}
-				}
-
-				const trustedProjectAgentsDir =
-					ctx.isProjectTrusted() && discovery.projectAgentsDir
-						? fs.realpathSync(discovery.projectAgentsDir)
-						: undefined;
-				const projectAgentsRequested = Array.from(projectAgentsByPath.values()).filter(
-					(agent) =>
-						!trustedProjectAgentsDir || fs.realpathSync(path.dirname(agent.filePath)) !== trustedProjectAgentsDir,
-				);
-				if (projectAgentsRequested.length > 0) {
-					const sources = projectAgentsRequested.map((agent) => `- ${agent.name}: ${agent.filePath}`).join("\n");
-					const ok = await ctx.ui.confirm(
-						"Run project-local agents?",
-						`Sources:\n${sources}\n\nProject agents are repo-controlled. Only continue for trusted repositories.`,
-					);
-					if (!ok) {
-						return {
-							content: [{ type: "text", text: "Canceled: project-local agents not approved." }],
-							details: makeDetails(hasChain ? "chain" : hasTasks ? "parallel" : "single")([]),
-						};
-					}
-				}
+			/** Requests for the single mode, used only when neither batch mode is active. */
+			const singleRequests = params.agent ? [{ agent: params.agent, cwd: params.cwd }] : [];
+			/** Requests in the selected dispatch mode. */
+			const requests = params.chain?.length ? params.chain : params.tasks?.length ? params.tasks : singleRequests;
+			/** Use the same resolved definitions for approval and execution. */
+			const resolvedAgents = requests.map(({ agent, cwd }) => resolveAgent(ctx.cwd, agentScope, agent, cwd));
+			/** Block the entire dispatch before any child starts if approval is missing. */
+			const approvalError = await requireProjectAgentApproval(resolvedAgents.map(({ agent }) => agent), ctx, signal);
+			if (approvalError) {
+				return {
+					content: [{ type: "text", text: approvalError }],
+					details: makeDetails(hasChain ? "chain" : hasTasks ? "parallel" : "single", true)([]),
+				};
 			}
 
 			if (params.chain && params.chain.length > 0) {
@@ -780,7 +759,7 @@ export default function (pi: ExtensionAPI) {
 
 					const result = await runSingleAgent(
 						dispatchDefaults,
-						resolvedChain[i],
+						resolvedAgents[i],
 						step.agent,
 						taskWithContext,
 						i + 1,
@@ -817,17 +796,6 @@ export default function (pi: ExtensionAPI) {
 			}
 
 			if (params.tasks && params.tasks.length > 0) {
-				if (params.tasks.length > MAX_PARALLEL_TASKS)
-					return {
-						content: [
-							{
-								type: "text",
-								text: `Too many parallel tasks (${params.tasks.length}). Max is ${MAX_PARALLEL_TASKS}.`,
-							},
-						],
-						details: makeDetails("parallel", true)([]),
-					};
-
 				// Track all results for streaming updates
 				const allResults: SingleResult[] = new Array(params.tasks.length);
 
@@ -866,7 +834,7 @@ export default function (pi: ExtensionAPI) {
 				const results = await mapWithConcurrencyLimit(params.tasks, MAX_CONCURRENCY, async (t, index) => {
 					const result = await runSingleAgent(
 						dispatchDefaults,
-						resolvedTasks[index],
+						resolvedAgents[index],
 						t.agent,
 						t.task,
 						undefined,
@@ -905,10 +873,10 @@ export default function (pi: ExtensionAPI) {
 				};
 			}
 
-			if (params.agent && params.task && resolvedSingle) {
+			if (params.agent && params.task && resolvedAgents[0]) {
 				const result = await runSingleAgent(
 					dispatchDefaults,
-					resolvedSingle,
+					resolvedAgents[0],
 					params.agent,
 					params.task,
 					undefined,
