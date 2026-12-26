@@ -1,0 +1,12 @@
+// Return failures to the attempt step in an unbounded retry loop.
+digraph G {
+  n0 [label="Attempt"];
+  n1 [label="Success?"];
+  n2 [label="Done"];
+  n3 [label="Back off"];
+
+  n0 -> n1;
+  n1 -> n2 [label="Yes"];
+  n1 -> n3 [label="No"];
+  n3 -> n0;
+}

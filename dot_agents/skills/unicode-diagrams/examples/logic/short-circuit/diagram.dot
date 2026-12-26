@@ -1,0 +1,9 @@
+// Skip value evaluation when no value is present.
+digraph G {
+  n0 [label="Present?"];
+  n1 [label="Check value"];
+  n2 [label="Return false"];
+
+  n0 -> n1 [label="Yes"];
+  n0 -> n2 [label="No"];
+}

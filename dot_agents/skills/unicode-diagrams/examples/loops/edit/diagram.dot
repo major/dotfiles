@@ -1,0 +1,12 @@
+// Send each edit back through validation.
+digraph G {
+  n0 [label="Validate"];
+  n1 [label="Valid?"];
+  n2 [label="Submit"];
+  n3 [label="Edit"];
+
+  n0 -> n1;
+  n1 -> n2 [label="Yes"];
+  n1 -> n3 [label="No"];
+  n3 -> n0;
+}

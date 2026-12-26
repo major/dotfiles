@@ -1,0 +1,9 @@
+// Trace data from producer through the queue to the worker.
+digraph G {
+  n0 [label="Producer"];
+  n1 [label="Queue"];
+  n2 [label="Worker"];
+
+  n0 -> n1;
+  n1 -> n2;
+}

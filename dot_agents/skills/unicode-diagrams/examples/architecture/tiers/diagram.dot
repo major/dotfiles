@@ -1,0 +1,9 @@
+// Show calls down the application tiers without implying replies.
+digraph G {
+  n0 [label="Presentation"];
+  n1 [label="Application"];
+  n2 [label="Storage"];
+
+  n0 -> n1;
+  n1 -> n2;
+}

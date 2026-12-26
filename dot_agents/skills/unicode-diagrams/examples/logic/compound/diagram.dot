@@ -1,0 +1,17 @@
+// Express (Owner OR Admin) AND NOT Suspended as separate gates.
+digraph G {
+  n0 [label="Owner"];
+  n1 [label="Admin"];
+  n2 [label="OR"];
+  n3 [label="Suspended"];
+  n4 [label="AND"];
+  n5 [label="Allow"];
+  n6 [label="NOT"];
+
+  n0 -> n2;
+  n1 -> n2;
+  n2 -> n4;
+  n3 -> n6;
+  n6 -> n4;
+  n4 -> n5;
+}

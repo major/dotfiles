@@ -1,0 +1,13 @@
+// Evaluate the second decision only on the in-stock branch.
+digraph G {
+  n0 [label="In stock?"];
+  n1 [label="Backorder"];
+  n2 [label="Paid?"];
+  n3 [label="Ship"];
+  n4 [label="Invoice"];
+
+  n0 -> n1 [label="No"];
+  n0 -> n2 [label="Yes"];
+  n2 -> n3 [label="Yes"];
+  n2 -> n4 [label="No"];
+}

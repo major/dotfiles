@@ -1,0 +1,11 @@
+// Feed one sink from independent sources without a join barrier.
+digraph G {
+  n0 [label="Logs"];
+  n1 [label="Metrics"];
+  n2 [label="Traces"];
+  n3 [label="Collector"];
+
+  n0 -> n3;
+  n1 -> n3;
+  n2 -> n3;
+}

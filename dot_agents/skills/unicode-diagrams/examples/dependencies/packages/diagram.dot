@@ -1,0 +1,12 @@
+// Show package dependencies with a single node for the shared library.
+digraph G {
+  n0 [label="App"];
+  n1 [label="UI"];
+  n2 [label="CLI"];
+  n3 [label="Core"];
+
+  n0 -> n1;
+  n0 -> n2;
+  n1 -> n3;
+  n2 -> n3;
+}

@@ -1,0 +1,9 @@
+// Show the two labeled outcomes of a validation decision.
+digraph G {
+  n0 [label="Valid?"];
+  n1 [label="Save"];
+  n2 [label="Reject"];
+
+  n0 -> n1 [label="Yes"];
+  n0 -> n2 [label="No"];
+}

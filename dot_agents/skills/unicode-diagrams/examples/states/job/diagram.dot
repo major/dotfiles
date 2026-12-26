@@ -1,0 +1,11 @@
+// Label each job transition with the event that causes it.
+digraph G {
+  n0 [label="Queued"];
+  n1 [label="Running"];
+  n2 [label="Failed"];
+  n3 [label="Complete"];
+
+  n0 -> n1 [label="Start"];
+  n1 -> n2 [label="Error"];
+  n1 -> n3 [label="Finish"];
+}

@@ -1,0 +1,15 @@
+// Trace the inputs that contribute to a build artifact.
+digraph G {
+  n0 [label="Source"];
+  n1 [label="Compile"];
+  n2 [label="Link"];
+  n3 [label="Binary"];
+  n4 [label="Library"];
+  n5 [label="Resolve"];
+
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+  n4 -> n5;
+  n5 -> n2;
+}

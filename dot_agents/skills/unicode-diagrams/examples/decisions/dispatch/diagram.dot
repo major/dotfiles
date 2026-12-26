@@ -1,0 +1,11 @@
+// Route recognized inputs and label the explicit fallback.
+digraph G {
+  n0 [label="Format?"];
+  n1 [label="Parse CSV"];
+  n2 [label="Parse JSON"];
+  n3 [label="Reject"];
+
+  n0 -> n1 [label="CSV"];
+  n0 -> n2 [label="JSON"];
+  n0 -> n3 [label="Other"];
+}
