@@ -3,7 +3,7 @@
 ---- MONITORS ----
 ------------------
 
-{{- if eq .chezmoi.hostname "zorro" }}
+{{- if eq .chezmoi.hostname "zorro" "legolas" }}
 hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto-left", scale = "1" })
 {{- end }}
 hl.monitor({ output = "DP-1", mode = "preferred", position = "auto-left", scale = "1" })

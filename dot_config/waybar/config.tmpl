@@ -21,7 +21,7 @@
         "custom/arrow-c3"
     ],
     "modules-right": [
-{{- if eq .chezmoi.hostname "zorro" }}
+{{- if eq .chezmoi.hostname "zorro" "legolas" }}
         "custom/arrow-r1-bat",
         "battery",
         "custom/arrow-r2",
@@ -94,7 +94,7 @@
     },
     "temperature": {
         "thermal-zone": 0,
-{{- if eq .chezmoi.hostname "zorro" }}
+{{- if eq .chezmoi.hostname "zorro" "legolas" }}
         "hwmon-path": "/sys/class/hwmon/hwmon8/temp1_input",
 {{- else if eq .chezmoi.hostname "amdbox" }}
         "hwmon-path": "/sys/class/hwmon/hwmon3/temp1_input",
@@ -104,7 +104,7 @@
         "interval": 5
     },
     "temperature#gpu": {
-{{- if eq .chezmoi.hostname "zorro" }}
+{{- if eq .chezmoi.hostname "zorro" "legolas" }}
         "hwmon-path": "/sys/class/hwmon/hwmon7/temp1_input",
 {{- else if eq .chezmoi.hostname "amdbox" }}
         "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",

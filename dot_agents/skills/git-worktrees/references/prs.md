@@ -18,7 +18,7 @@ Open PRs/MRs only from a clean linked worktree. Never open one from the main che
 
 1. Check contribution instructions and the default branch for templates. On GitHub, look for `pull_request_template.md` and `PULL_REQUEST_TEMPLATE/` in the root, `.github/`, and `docs/` (check case variants). On GitLab, check `.gitlab/merge_request_templates/` including `Default.md`. Check for forge-provided or inherited defaults when available.
 2. Use the project's designated template for the change type. If multiple templates fit and no default resolves the choice, ask. Preserve headings, instructions and checklists; mark only verified items complete.
-3. Only if there is no template, write **Before**, **After** (including why), and **Diagram** sections. Use the `unicode-diagrams` skill to render and verify the changed logic or flow in a fenced `text` block. Describe just this PR's changes relative to its base.
+3. Only if there is no template, write **Before** and **After** (including why) sections. Add **Diagram** when it helps explain a meaningful change to the flow or architecture. Use the `unicode-diagrams` skill to render and verify it in a fenced `text` block. Describe just this PR's changes relative to its base.
 
 ## Review before pushing
 
@@ -31,7 +31,7 @@ git -C "$WT" diff --check "origin/$BASE...HEAD"
 git -C "$WT" diff "origin/$BASE...HEAD"
 ```
 
-Stop on conflicts or failed checks. Verify one concern, reviewable commit order, Conventional Commits with gitmoji, and no unrelated or inherited changes. Check the description against the diff and template, run project checks, and confirm the worktree is still clean. For a child, update the recorded parent SHA after rebasing. Then push with `git -C "$WT" push -u origin "$BRANCH"`.
+Stop on conflicts or failed checks. Verify one concern, reviewable commit order, Conventional Commits with gitmoji, and no unrelated or inherited changes. Check the description against the diff and template. Use focused checks during implementation and run the repository's full pre-PR checks on the final rebased tree. If those checks already passed on the same tree in the same environment, reuse the results. Confirm the worktree is still clean. For a child, update the recorded parent SHA after rebasing. Then push with `git -C "$WT" push -u origin "$BRANCH"`.
 
 If remote history is unrelated, stop and report. Use `--force-with-lease` only after a rebase of the same branch and only with user awareness.
 

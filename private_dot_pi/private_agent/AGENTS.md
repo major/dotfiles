@@ -15,6 +15,7 @@ Follow the project’s existing documentation format.
 In the parent Pi session, when the `subagent` tool is available, proactively delegate well-scoped, independently verifiable changes to `worker`. Do not wait for an explicit request to delegate, but honor any user instruction not to delegate. Keep trivial edits, design decisions, and tightly coupled changes in the parent session.
 
 - Give `worker` the goal, the files or directory it may change, and a concrete acceptance check. Include any relevant constraints from the conversation; the worker starts with fresh context.
+- When splitting work across a component boundary, agree on the interface and name who owns the end-to-end regression test before delegating.
 - Run workers in parallel only when their changes and checks are independent. If edits or generated outputs could collide, isolate the workers according to the applicable worktree rules or run them sequentially.
 - Review each worker's diff and reported checks. Run relevant integration checks in the parent when changes come together.
 
@@ -23,6 +24,7 @@ If you are already running as a delegated worker, complete the assigned task you
 # Commits and pull requests
 
 - Use the `git-worktrees` skill for repository changes and PR/MR preparation. Plan commit and PR boundaries before implementation.
+- Immediately before opening a standalone PR/MR, fetch `origin` and ensure the feature branch is rebased onto the latest remote target branch (usually `origin/main`), even if the feature branch was already pushed. For a stacked PR/MR, rebase onto the latest remote parent branch instead.
 - Follow the repository's commit conventions. If it has none, use Conventional Commits with gitmoji, e.g. `feat(auth): ✨ support passkey authentication`.
 - Prefer a stack of focused, logically ordered, independently reviewable commits over one large commit.
 - Keep each PR/MR focused on one broad concern. Stack dependent PRs when they warrant separate reviews.
