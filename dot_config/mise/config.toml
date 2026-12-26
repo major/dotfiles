@@ -23,12 +23,12 @@ kubeswitch = "0.9.3"
 
 # Source hosting
 github-cli = "2.108.0"
-glab = "1.140.0"
+glab = "1.141.0"
 
 # Infrastructure and releases
-aws-cli = "2.44.5"
+aws-cli = "2.44.8"
 terraform = "1.17.3"
-goreleaser = "2.20.6"
+goreleaser = "2.20.7"
 golangci-lint = "2.16.0"
 oras = "1.5.0"
 
@@ -38,10 +38,10 @@ sops = "3.13.3"
 
 # Terminal tools
 herdr = "0.9.5"
-lazygit = "0.68.0"
+lazygit = "0.69.0"
 
 # Site generation and photo uploads
-hugo-extended = "0.172.4"
+hugo-extended = "0.173.1"
 "github:simulot/immich-go" = "1.21.3"
 
 # Tools without registry shorthands
@@ -49,17 +49,17 @@ hugo-extended = "0.172.4"
 
 # The registry's ant package is Apache Ant, not the Anthropic CLI.
 [tools."github:anthropics/anthropic-cli"]
-version = "2.22.0"
+version = "2.24.0"
 asset_pattern = "ant_{{ version }}_linux_amd64.tar.gz"
 filter_bins = ["ant"]
 
 [tools."github:feschber/lan-mouse"]
-version = "0.11.0"
+version = "0.12.0"
 asset_pattern = "lan-mouse-linux-x86_64"
 rename_exe = "lan-mouse"
 
 [tools.oc]
-version = "5.0.4"
+version = "5.0.6"
 platforms.linux-x64.url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/{{ version }}/openshift-client-linux-amd64-rhel9.tar.gz"
 # Expose only oc, not the archive's bundled kubectl.
 bin_path = "bin"
