@@ -11,11 +11,15 @@ description: Design, write, review, and run software tests. Use for test plannin
 2. **Test observable behavior.** Choose the smallest test that exercises
    the risk. Prefer sociable unit tests with fast, deterministic collaborators.
    Use an integration test when the risk is at a boundary.
+   Before changing a callable's inputs, return values, or exceptions, inspect
+   its callers, tests, and test doubles. Update affected uses in the same change.
 3. **Prove bug fixes with regression tests.** When practical, verify the
    test fails for the expected reason before the fix and passes after it.
 4. **Keep feedback fast enough that developers run tests often.** Run focused
    tests while editing, then the relevant broader checks before handoff when
-   practical. Report what ran, what passed or failed, and what remains unverified.
+   practical. Prefer quiet output for routine runs when failure diagnostics
+   remain available. Report what ran, what passed or failed, and what remains
+   unverified.
 
 ## Read only when needed
 

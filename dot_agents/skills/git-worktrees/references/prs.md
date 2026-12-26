@@ -22,7 +22,9 @@ Open PRs/MRs only from a clean linked worktree. Never open one from the main che
 
 ## Review before pushing
 
-Confirm `$WT` is on `$BRANCH` and clean. Fetch with `git -C "$WT" fetch --prune origin` and stop if the fetch fails. If a parent was rewritten or merged, follow the restacking instructions below rather than replaying parent commits. Otherwise verify `origin/$BASE` exists before proceeding.
+Confirm `$WT` is on `$BRANCH` and clean. For the final pre-PR refresh, fetch once with `git -C "$MAIN" fetch --prune origin` and fast-forward the main checkout per `safety.md`. Stop on failure. Linked worktrees share remote-tracking refs, so use that same fetch for the feature rebase below. If opening is substantially delayed, refresh again and repeat any checks affected by a changed base.
+
+If a parent was rewritten or merged, follow the restacking instructions below rather than replaying parent commits. Otherwise verify `origin/$BASE` exists before proceeding.
 
 ```sh
 git -C "$WT" rebase "origin/$BASE"
