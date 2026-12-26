@@ -34,7 +34,6 @@
     # shows branches and their last commits
     lol3 = log --all --graph --decorate --oneline --simplify-by-decoration
     tree = log --pretty=oneline --graph
-    commit = commit --verbose
     squash = "!f(){ git reset --soft HEAD~${1} && git commit --edit -m\"$(git log --format=%B --reverse HEAD..HEAD@{1})\"; };f"
 [pull]
 	rebase = true
@@ -54,7 +53,6 @@
 
 [core]
     pager = delta
-	editor = true
 	excludesFile = /home/major/.config/git/ignore
 [interactive]
     diffFilter = delta --color-only
@@ -69,21 +67,20 @@
     colorMoved = default
 
 [user]
-  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDyoH6gU4lgEiSiwihyD0Rxk/o5xYIfA3stVDgOGM9N0
+  signingkey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDyoH6gU4lgEiSiwihyD0Rxk/o5xYIfA3stVDgOGM9N0
 [gpg]
   format = ssh
 [gpg "ssh"]
 	allowedSignersFile = /home/major/.ssh/allowed_signers
 [commit]
   gpgsign = true
+  verbose = true
 [credential "https://github.com"]
 	helper = 
-	helper = !/home/major/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/home/major/bin/gh auth git-credential
-[bugzilla]
-	user = mhayden@redhat.com
+	helper = !gh auth git-credential
 [credential]
 	helper = cache --timeout=28800
 [url "ssh://git@gitlab.cee.redhat.com/"]
