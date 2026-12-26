@@ -1,0 +1,9 @@
+// Show the extract, transform, and load stages in order.
+digraph G {
+  n0 [label="Extract"];
+  n1 [label="Transform"];
+  n2 [label="Load"];
+
+  n0 -> n1;
+  n1 -> n2;
+}

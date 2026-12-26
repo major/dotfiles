@@ -1,0 +1,8 @@
+// Show reachability between connection states without labeling events.
+digraph G {
+  n0 [label="Offline"];
+  n1 [label="Online"];
+
+  n0 -> n1;
+  n1 -> n0;
+}

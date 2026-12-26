@@ -1,0 +1,11 @@
+// Deliver one event to all subscribers without branch conditions.
+digraph G {
+  n0 [label="Publish"];
+  n1 [label="Email"];
+  n2 [label="SMS"];
+  n3 [label="Push"];
+
+  n0 -> n1;
+  n0 -> n2;
+  n0 -> n3;
+}

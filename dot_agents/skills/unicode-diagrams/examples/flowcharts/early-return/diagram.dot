@@ -1,0 +1,11 @@
+// Stop unauthenticated requests before the main action.
+digraph G {
+  n0 [label="Signed in?"];
+  n1 [label="Return 401"];
+  n2 [label="Load profile"];
+  n3 [label="Return 200"];
+
+  n0 -> n1 [label="No"];
+  n0 -> n2 [label="Yes"];
+  n2 -> n3;
+}

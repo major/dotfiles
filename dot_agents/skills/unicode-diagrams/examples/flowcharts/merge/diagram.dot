@@ -1,0 +1,12 @@
+// Merge alternative paths without waiting for both inputs.
+digraph G {
+  n0 [label="Cached?"];
+  n1 [label="Read cache"];
+  n2 [label="Fetch data"];
+  n3 [label="Respond"];
+
+  n0 -> n1 [label="Yes"];
+  n0 -> n2 [label="No"];
+  n1 -> n3;
+  n2 -> n3;
+}

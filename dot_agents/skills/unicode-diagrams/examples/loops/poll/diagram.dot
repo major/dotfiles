@@ -1,0 +1,12 @@
+// Put the polling interval on the wait step.
+digraph G {
+  n0 [label="Check"];
+  n1 [label="Ready?"];
+  n2 [label="Read"];
+  n3 [label="Wait 5s"];
+
+  n0 -> n1;
+  n1 -> n2 [label="Yes"];
+  n1 -> n3 [label="No"];
+  n3 -> n0;
+}

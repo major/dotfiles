@@ -1,0 +1,11 @@
+// Require both predicates at an explicit AND gate.
+digraph G {
+  n0 [label="Paid"];
+  n1 [label="Verified"];
+  n2 [label="AND"];
+  n3 [label="Allow"];
+
+  n0 -> n2;
+  n1 -> n2;
+  n2 -> n3;
+}

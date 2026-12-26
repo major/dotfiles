@@ -1,0 +1,17 @@
+// Show a binary tree with smaller children on the left.
+digraph G {
+  n0 [label="8"];
+  n1 [label="4"];
+  n2 [label="12"];
+  n3 [label="2"];
+  n4 [label="6"];
+  n5 [label="10"];
+  n6 [label="14"];
+
+  n0 -> n1 [side=left];
+  n0 -> n2 [side=right];
+  n1 -> n3 [side=left];
+  n1 -> n4 [side=right];
+  n2 -> n5 [side=left];
+  n2 -> n6 [side=right];
+}

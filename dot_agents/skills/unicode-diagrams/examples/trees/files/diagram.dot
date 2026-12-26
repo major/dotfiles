@@ -1,0 +1,13 @@
+// Show filesystem containment from parent directories to children.
+digraph G {
+  n0 [label="project"];
+  n1 [label="src"];
+  n2 [label="tests"];
+  n3 [label="main.py"];
+  n4 [label="test_main.py"];
+
+  n0 -> n1;
+  n0 -> n2;
+  n1 -> n3;
+  n2 -> n4;
+}

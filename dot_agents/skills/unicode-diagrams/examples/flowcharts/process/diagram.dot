@@ -1,0 +1,9 @@
+// Show a linear process with one action per step.
+digraph G {
+  n0 [label="Receive order"];
+  n1 [label="Pack"];
+  n2 [label="Ship"];
+
+  n0 -> n1;
+  n1 -> n2;
+}

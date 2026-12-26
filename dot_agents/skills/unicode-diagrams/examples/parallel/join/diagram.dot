@@ -1,0 +1,14 @@
+// Wait for both parallel inputs at a named join barrier.
+digraph G {
+  n0 [label="Start"];
+  n1 [label="Test"];
+  n2 [label="Lint"];
+  n3 [label="Wait for both"];
+  n4 [label="Release"];
+
+  n0 -> n1;
+  n0 -> n2;
+  n1 -> n3;
+  n2 -> n3;
+  n3 -> n4;
+}

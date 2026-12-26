@@ -1,0 +1,13 @@
+// Show each service above the storage it owns.
+digraph G {
+  n0 [label="Gateway"];
+  n1 [label="Orders"];
+  n2 [label="Search"];
+  n3 [label="Orders DB"];
+  n4 [label="Index"];
+
+  n0 -> n1;
+  n0 -> n2;
+  n1 -> n3;
+  n2 -> n4;
+}

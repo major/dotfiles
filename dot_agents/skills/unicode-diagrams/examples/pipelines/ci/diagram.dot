@@ -1,0 +1,11 @@
+// Trace the successful path through the CI stages from left to right.
+digraph G {
+  n0 [label="Lint"];
+  n1 [label="Test"];
+  n2 [label="Build"];
+  n3 [label="Deploy"];
+
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+}

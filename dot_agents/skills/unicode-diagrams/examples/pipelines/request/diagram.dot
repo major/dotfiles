@@ -1,0 +1,11 @@
+// Trace the request path without implying a response path.
+digraph G {
+  n0 [label="Browser"];
+  n1 [label="Proxy"];
+  n2 [label="API"];
+  n3 [label="Database"];
+
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+}
