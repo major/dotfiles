@@ -31,7 +31,12 @@ Numbered steps, each small and actionable:
 ## New Files (if any)
 - `path/to/new.ts` - purpose
 
-## Risks
-Anything to watch out for.
+## Delegation (only if useful)
+- State the shared interface (such as types or signatures) the parent must establish before dispatch, and what remains dependent on other work.
+- For each independently executable task, name its files, one acceptance check it can run without another worker's edits, and any shared mutable test artifacts.
+- Name the integration regression check the parent owns. Don't force a split for tightly coupled work.
 
-Keep the plan concrete. The worker agent will execute it verbatim.
+## Risks
+Anything to watch out for, including new runtime or dependency prerequisites the parent should verify.
+
+Keep the plan concrete. The parent will decide how to execute it.
