@@ -41,7 +41,7 @@ herdr = "0.9.5"
 lazygit = "0.69.0"
 
 # Site generation and photo uploads
-hugo-extended = "0.173.1"
+hugo-extended = "0.173.2"
 "github:simulot/immich-go" = "1.21.3"
 
 # Tools without registry shorthands
