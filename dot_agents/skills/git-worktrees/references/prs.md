@@ -1,6 +1,6 @@
 # PRs and MRs from a worktree
 
-Open PRs/MRs only from a clean linked worktree. Never open one from the main checkout.
+Open PRs/MRs only from a clean linked worktree with a configured target remote. Never open one from the main checkout. If the selected remote is not `origin`, substitute it in the commands below and follow the non-`origin` cleanup procedure in `lifecycle.md`.
 
 ## Choose the review base before implementation
 

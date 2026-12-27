@@ -24,7 +24,7 @@ If you are already running as a delegated worker, complete the assigned task you
 # Commits and pull requests
 
 - Use the `git-worktrees` skill for repository changes and PR/MR preparation. Plan commit and PR boundaries before implementation.
-- Immediately before opening a standalone PR/MR, fetch `origin` and ensure the feature branch is rebased onto the latest remote target branch (usually `origin/main`), even if the feature branch was already pushed. For a stacked PR/MR, rebase onto the latest remote parent branch instead.
+- Immediately before opening a PR/MR, fetch its target remote (usually `origin`) and rebase onto the latest target branch (usually `origin/main`, or the remote parent branch for a stack), even if the feature branch was already pushed. For local-only work without a remote, use the local-base workflow in `git-worktrees`.
 - Follow the repository's commit conventions. If it has none, use Conventional Commits with gitmoji, e.g. `feat(auth): ✨ support passkey authentication`.
 - Prefer a stack of focused, logically ordered, independently reviewable commits over one large commit.
 - Keep each PR/MR focused on one broad concern. Stack dependent PRs when they warrant separate reviews.

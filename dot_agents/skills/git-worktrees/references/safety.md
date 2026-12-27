@@ -24,7 +24,7 @@ If a command might write anything (tests, linters with `--fix`, builds), run it 
 ## Sync policy
 
 1. Resolve the main checkout path from `git worktree list --porcelain` (first `worktree` entry).
-2. Resolve the default branch:
+2. If no remotes are configured, skip sync and use the local-base workflow in `SKILL.md`. Otherwise resolve the selected remote's default branch (`origin` shown here):
    ```sh
    git -C "$MAIN" symbolic-ref refs/remotes/origin/HEAD
    # -> refs/remotes/origin/main  => default = origin/main
@@ -43,7 +43,7 @@ If a command might write anything (tests, linters with `--fix`, builds), run it 
 - **Main branch diverged:** report `git -C "$MAIN" log --oneline --left-right HEAD...origin/$DEFAULT`. Ask the user before any history change.
 - **Detached main checkout:** report it; do not attach or check out branches in main unless asked.
 - **Accidentally wrote to main:** stop. Do not clean up silently. Show the diff/untracked files, move the intended work into a worktree if the user wants, and let the user decide how to restore main.
-- **Missing `origin`:** fail clearly; ask for the remote or use the explicitly provided base ref.
+- **Missing `origin`:** if there are no remotes, use the local-base workflow. If another remote is configured, confirm the intended remote and target if unclear. A failed fetch is not a missing remote.
 
 ## Worktree ownership
 
