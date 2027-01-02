@@ -26,7 +26,7 @@ github-cli = "2.108.0"
 glab = "1.141.0"
 
 # Infrastructure and releases
-aws-cli = "2.44.10"
+aws-cli = "2.44.11"
 terraform = "1.17.3"
 goreleaser = "2.20.7"
 golangci-lint = "2.16.0"
@@ -41,11 +41,11 @@ herdr = "0.9.5"
 lazygit = "0.69.0"
 
 # Site generation and photo uploads
-hugo-extended = "0.173.2"
+hugo-extended = "0.174.0"
 "github:simulot/immich-go" = "1.21.3"
 
 # Tools without registry shorthands
-"github:ankitpokhrel/jira-cli" = "1.7.0"
+"github:ankitpokhrel/jira-cli" = "1.8.0"
 
 # The registry's ant package is Apache Ant, not the Anthropic CLI.
 [tools."github:anthropics/anthropic-cli"]
